@@ -140,8 +140,7 @@ make recomecar       # apaga as suas conclusões para refazer do zero
 
 Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado, e o problema
 aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior (`j1` a `j3`),
-🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Os do Júnior já estão prontos; os do Pleno e
-do Sênior chegam em breve.
+🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Comece pelos do Júnior e suba de nível.
 
 | Comando | O que faz |
 |---|---|

@@ -55,8 +55,8 @@
 
 ## Chamados do dia a dia
 
-* [ ] `make cenarios` lista os chamados do Júnior
-* [ ] `make conferir c=j1`: resolvido
-* [ ] `make conferir c=j2`: resolvido
-* [ ] `make conferir c=j3`: resolvido
+* [ ] `make cenarios` lista os 9 chamados
+* [ ] 🟢 Júnior: `make conferir c=j1`, `c=j2`, `c=j3` resolvidos
+* [ ] 🟡 Pleno: `make conferir c=p1`, `c=p2`, `c=p3` resolvidos
+* [ ] 🔴 Sênior: `make conferir c=s1`, `c=s2`, `c=s3` resolvidos
 
