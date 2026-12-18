@@ -2,7 +2,7 @@
 
 **De:** Ana, de Growth
 
-> Testei o e-mail novo contra o atual. A abertura foi de uns 23% no novo contra 20%
+> Testei o e-mail novo contra o atual. A abertura foi de uns 30% no novo contra 23%
 > no atual, mas o teste deu **p = 0,08** — não passou de 0,05. Então **não funciona**,
 > certo? Vou descartar. Só mandei pra 250 pessoas em cada grupo. Os dados estão em
 > `dados/chamados/p2/envios.csv` (uma linha por envio, o grupo e se abriu).
