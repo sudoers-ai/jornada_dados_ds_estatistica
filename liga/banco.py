@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Caminhos e cores da disciplina. Nao ha banco de dados aqui: os dados sao
-arquivos em dados/, gerados do universo da Liga (ver gerador/estatistica.py)."""
+arquivos em dados/, gerados do momento da Liga (ver gerador/extensao_estatistica.py)."""
 import os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

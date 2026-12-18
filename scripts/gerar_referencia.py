@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Gera liga/referencia.json: os itens de cada etapa (o que o aluno grava) e o
-VALOR verdadeiro de cada um, vindo do efeito plantado (gerador/estatistica.py)
+VALOR verdadeiro de cada um, vindo do efeito plantado (gerador/extensao_estatistica.py)
 e das simulacoes (liga/simulacoes.py), com as MESMAS sementes dos notebooks.
 
 So para quem MANTEM o repositorio. Rode dentro do container:
@@ -17,10 +17,11 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
-from gerador.estatistica import gerar          # noqa: E402
+from gerador.extensao_estatistica import gerar  # noqa: E402
 from liga import simulacoes as s               # noqa: E402
+from liga.momento import carregar              # noqa: E402
 
-tabelas, V = gerar()
+tabelas, V = gerar(carregar())
 pop = tabelas["populacao"]["valor"].to_numpy()
 
 ep = s.erro_padrao_amostral(pop, n=60)

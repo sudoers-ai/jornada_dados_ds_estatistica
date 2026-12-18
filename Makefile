@@ -19,9 +19,20 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_JUPYTER
 
+# ---- familia de imagens e momento dos dados (peca comum: liga.mk) ----
+# Esta disciplina nao tem banco: o momento (a foto da loja) e entregue como
+# ARQUIVOS pelo servico liga-dados num volume so de leitura. Por isso o "banco"
+# da peca comum aponta para esse servico e esse volume.
+LIGA_SERVICO_DADOS := liga-dados
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+# o momento instalado = a pasta que o volume carrega (ex. v1-padrao-2026-09)
+LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls -1 /momento 2>/dev/null | head -1'
+include liga.mk
+
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         enderecos conferir progresso gabarito recomecar notebooks referencia testar-trilha testar-docs \
-        cenario dica cenarios rodar testar-cenarios
+        cenario dica cenarios rodar testar-cenarios testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -40,8 +51,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o JupyterLab e gera os dados na primeira vez
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso  ## sobe o JupyterLab e prepara os dados do momento
+	$(DC) up -d
 	@echo "aguardando o container ficar pronto..."
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
@@ -103,8 +114,9 @@ referencia:  ## (manutencao) regera liga/referencia.json a partir do efeito plan
 testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
 	@$(PY) tests/testar_trilha.py $(args)
 
-testar-docs: ## (manutencao) confere links, comandos e notebooks da documentacao
+testar-docs: ## (manutencao) confere docs e a familia de imagens (sentinela)
 	@python3 tests/conferir_docs.py
+	@python3 checar_familia.py .
 
 # ---------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
@@ -127,4 +139,16 @@ rodar:       ## roda um arquivo .py no container, como no notebook (make rodar f
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
-	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$?; rm -rf saida/solucoes; exit $r
+
+# ------------------------------------------------------------------ provas publicas
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solucao + confere docs
+	@$(PY) tests/testar_prova.py
+	@$(MAKE) --no-print-directory testar-cenarios
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) com SOLUCOES=<pasta>: trilha e solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
+	@$(PY) tests/testar_trilha.py
+	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
+	@$(MAKE) --no-print-directory testar-docs

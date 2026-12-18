@@ -1,0 +1,7 @@
+# Versao da familia de imagens e do momento dos dados da Liga.
+# A familia (imagens) e o momento (dados) sao congelados e versionados:
+# a mesma versao sempre entrega os mesmos bytes. Nao use "latest".
+#   FAMILIA   a familia de imagens ghcr.io/sudoers-ai/liga-*
+#   MOMENTO   a foto da loja (pessoas, produtos, pedidos) que o curso le
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

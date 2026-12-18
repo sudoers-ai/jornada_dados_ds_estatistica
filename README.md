@@ -37,7 +37,7 @@ basta rodar a célula, a conta tem que dar no que foi plantado.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~2 GB de RAM livres e ~3 GB de disco (as imagens da família baixam uma vez)
 * [ ] Um navegador
 
 > **Você não precisa instalar Python, Jupyter, pandas, SciPy nem statsmodels.** Tudo roda num container.
@@ -82,13 +82,14 @@ make verificar
 
 Todas as linhas com ✅. Porta ocupada? O próprio comando diz qual linha do `.env` trocar.
 
-### 4. Suba o ambiente
+### 4. Instale as imagens e suba o ambiente
 
 ```bash
-make subir
+make instalar   # baixa as imagens da Liga (uma vez) e o momento dos dados
+make subir      # sobe o JupyterLab e prepara os dados
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e gera os dados (segundos). No fim, o endereço do JupyterLab.
+Na primeira vez, `make instalar` baixa as imagens da família 2027.1 (alguns minutos). Depois, `make subir` traz o momento da Liga e prepara os dados (segundos). No fim, o endereço do JupyterLab.
 
 ### 5. Abra o JupyterLab
 
@@ -103,6 +104,22 @@ make progresso
 ```
 
 Tudo "a fazer". Ao longo da trilha ele vai ficando verde.
+
+---
+
+## 📦 Imagens da Liga: instalar e atualizar
+
+Esta disciplina usa as imagens da **família 2027.1** da Liga (o JupyterLab e os dados já prontos) e um **momento** dos dados — a foto da loja em `v1-padrao-2026-09`, a mesma em todos os cursos. As versões ficam em `liga.versao` e não mudam no meio do curso.
+
+| Comando | O que faz |
+|---|---|
+| `make instalar` | baixa as imagens da família e o momento dos dados (uma vez) |
+| `make subir` | sobe o JupyterLab e prepara os dados do momento |
+| `make atualizar` | troca para uma versão nova (recusa se houver chamado aberto) |
+| `make restaurar-momento` | volta os dados ao momento original |
+| `make conferir-momento` | confere que os dados são os do momento instalado |
+
+> Você fica na versão que instalou. Um `git pull` **não** troca a sua versão sozinho: só `make atualizar` troca, e avisa antes.
 
 ---
 
@@ -166,7 +183,7 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 trilha/        o roteiro passo a passo de cada etapa
 notebooks/     um notebook por etapa
 liga/          o código da disciplina (dados, simulações, experimento, conferência)
-gerador/       o universo da Liga Sudoers e o gerador de estatística (efeito plantado)
+gerador/       o universo da Liga Sudoers e a extensão de estatística (efeito plantado)
 carga/         gera os dados em dados/
 cenarios/      os chamados do dia a dia
 docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
