@@ -30,7 +30,7 @@ LIGA_VOLUME_BANCO  := momento
 LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls -1 /momento 2>/dev/null | head -1'
 include liga.mk
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+.PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         enderecos conferir progresso gabarito recomecar notebooks referencia testar-trilha testar-docs \
         cenario dica cenarios rodar testar-cenarios testar-sem-solucao testar-com-solucao
 
@@ -143,13 +143,22 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
 # ------------------------------------------------------------------ provas publicas
-testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solucao + confere docs
+# Guarda: a prova publica apaga e refaz o seu trabalho (as suas respostas e chamados/ (e dados/chamados/)) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz as suas respostas e chamados/ (e dados/chamados/)."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem solucao + confere docs
 	@$(PY) tests/testar_prova.py
 	@$(MAKE) --no-print-directory testar-cenarios
 	@$(MAKE) --no-print-directory testar-docs
 
 testar-com-solucao: subir ## (prova privada) com SOLUCOES=<pasta>: trilha e solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@$(PY) tests/testar_trilha.py
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs
