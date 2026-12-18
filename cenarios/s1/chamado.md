@@ -1,6 +1,6 @@
 # O desconto ajuda em todo estado e piora no total
 
-**De:** Diego, de Pricing
+**De:** Rafaela, da Controladoria
 
 > Testei um **cupom de desconto**. Olhei a conversão por estado: em **todo estado**, quem
 > recebeu o cupom converteu **mais** que quem não recebeu. Mas quando junto tudo, quem

@@ -1,6 +1,6 @@
 # O checkout novo converte mais. Sobe pra todo mundo?
 
-**De:** Elisa, de Produto
+**De:** Bruno, de Produto
 
 > O **checkout novo** (grupo B) aumentou a conversão: 16% contra 12% do atual (A), e deu
 > significativo! Já quero subir pra 100% dos usuários. O suporte reclamou que apareceram

@@ -1,6 +1,6 @@
 # O ticket médio subiu, ou foi um cliente só?
 
-**De:** Marcos, do Comercial
+**De:** Eduardo, da Diretoria Comercial
 
 > Vi no painel que o **ticket médio desta semana** pulou de uns R$ 230 para quase
 > R$ 900! Já vou avisar a diretoria que a estratégia funcionou. Mas o pessoal de

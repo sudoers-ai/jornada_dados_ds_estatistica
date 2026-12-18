@@ -1,6 +1,6 @@
 # A pesquisa deu satisfação 7,4. É esse o número?
 
-**De:** Carla, do Suporte
+**De:** Carla, do Atendimento
 
 > Mandei a pesquisa de satisfação pra toda a base e a nota média das respostas deu
 > **7,4**! Vou reportar que os clientes estão satisfeitos. O detalhe: menos da metade

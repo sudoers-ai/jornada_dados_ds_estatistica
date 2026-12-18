@@ -1,6 +1,6 @@
 # O Acre converte 25%, foco de marketing lá?
 
-**De:** Rui, de Expansão
+**De:** Eduardo, da Diretoria Comercial
 
 > Puxei a conversão por estado e o **Acre (AC) converte 25%** — o dobro da média!
 > Quero realocar o orçamento de marketing pra lá. Confere comigo? Os dados estão

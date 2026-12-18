@@ -1,6 +1,6 @@
 # Trocamos o banner pela versão A?
 
-**De:** Paula, de Marketing
+**De:** Marina, do Marketing
 
 > Testei dois banners por alguns dias. A **versão A** converteu 12,5% e a **B**
 > 10%. A A é melhor, certo? Quero trocar tudo pra A hoje. Os dados do teste
