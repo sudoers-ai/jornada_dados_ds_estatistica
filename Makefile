@@ -139,7 +139,7 @@ rodar:       ## roda um arquivo .py no container, como no notebook (make rodar f
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
-	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$?; rm -rf saida/solucoes; exit $r
+	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
 
 # ------------------------------------------------------------------ provas publicas
 testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solucao + confere docs
