@@ -1,0 +1,51 @@
+# 7️⃣ O teste A/B
+
+> ⬅️ [etapa anterior](../06_regressao/README.md) · Etapa 7 de 9
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/07_teste_ab.ipynb` |
+| **Você constrói** | o desenho com guardrails e a análise do botão novo |
+| **A prova** | `make conferir e=7` |
+| **Tempo** | cerca de 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+"O botão novo aumentou as vendas em 8%." Aumentou mesmo, ou foi sorte? Esta é a etapa que a história pede: um experimento com randomização por cliente, métrica primária, guardrail e um intervalo de confiança que separa efeito de acaso.
+
+## ▶️ Passo a passo
+
+1. Abra o JupyterLab e, na pasta `notebooks`, o `07_teste_ab.ipynb`.
+2. Rode cada célula com **Shift + Enter**, lendo o texto antes.
+3. Seção **7.1**: a conversão de cada grupo.
+4. Seção **7.2**: o efeito com intervalo de confiança (bootstrap de clientes).
+5. Seção **7.3**: o guardrail que não pode piorar.
+6. Rode a última seção (a conferência).
+
+## ✍️ Sua vez
+
+Na seção 7.2 você decide: o intervalo inteiro acima de zero? Então o efeito é real — você grava `tratamento_melhor`. A análise A/B reaproveita o desenho do `jornada_dados_mlops`.
+
+## ✅ A prova
+
+```bash
+make conferir e=7
+```
+
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto o notebook não roda, a etapa reprova.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `dados/...csv nao existe` | Rode `make carregar` no terminal |
+| a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. Travou? `make gabarito e=7` roda o notebook |
+
+## ✅ Antes de seguir
+
+* [ ] Li o texto de cada seção, não só rodei as células
+* [ ] `make conferir e=7` deu ✅
+
+---
+
+# ➡️ Continue em [trilha/08_espiar_antes_da_hora/README.md](../08_espiar_antes_da_hora/README.md)

@@ -1,0 +1,42 @@
+=== md
+# Etapa 6 — Regressão
+
+> Roteiro completo em trilha/06_regressao/README.md
+
+A regressão responde "o que explica o valor do pedido, e quanto cada coisa
+pesa?". Aqui o valor foi **construído** por uma fórmula conhecida mais ruído —
+então sabemos os coeficientes certos e podemos ver a regressão recuperá-los.
+=== code
+import statsmodels.formula.api as smf
+from liga import regressao, responder, conferir
+reg = regressao()
+reg.head()
+=== md
+## 6.1 Ajustar o modelo
+
+valor ~ qtd_itens + peso_kg + premium. Cada coeficiente é o efeito daquela
+variável **mantendo as outras fixas**.
+=== code
+modelo = smf.ols("valor ~ qtd_itens + peso_kg + premium", data=reg).fit()
+print(modelo.summary().tables[1])
+=== md
+## 6.2 Ler os coeficientes
+
+Cada R$ a mais por item, por kg e por ser premium. Os intervalos de confiança
+dos coeficientes contêm os valores que plantamos: a regressão os recuperou.
+=== code
+p = modelo.params
+print("intercepto:      %.1f" % p["Intercept"])
+print("por item:        %.1f" % p["qtd_itens"])
+print("por kg:          %.1f" % p["peso_kg"])
+print("premium:         %.1f" % p["premium"])
+print("R² = %.3f" % modelo.rsquared)
+=== md
+## 6.3 A prova
+=== code
+responder(6,
+          intercepto=float(p["Intercept"]),
+          coef_qtd_itens=float(p["qtd_itens"]),
+          coef_peso_kg=float(p["peso_kg"]),
+          coef_premium=float(p["premium"]))
+conferir(6)

@@ -1,0 +1,55 @@
+=== md
+# Etapa 4 — Testes e pressupostos
+
+> Roteiro completo em trilha/04_testes_e_pressupostos/README.md
+
+Cada teste tem **pressupostos**. Escolher o teste errado é tão grave quanto
+errar a conta. Aqui comparamos o ticket de dois meios de pagamento (pix e
+boleto). Antes de testar, olhe a forma dos dados.
+=== code
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+from liga import pagamentos, responder, conferir
+pag = pagamentos()
+pix = pag.loc[pag["forma"] == "pix", "valor"].to_numpy()
+boleto = pag.loc[pag["forma"] == "boleto", "valor"].to_numpy()
+=== md
+## 4.1 A forma dos dados
+
+A média e o desvio só descrevem bem uma distribuição mais ou menos simétrica.
+=== code
+plt.hist(pix, bins=40, alpha=0.6, label="pix")
+plt.hist(boleto, bins=40, alpha=0.6, label="boleto")
+plt.title("ticket por forma de pagamento (bem assimétrico)"); plt.legend(); plt.show()
+print("pix:    média R$ %.0f | mediana R$ %.0f" % (pix.mean(), np.median(pix)))
+print("boleto: média R$ %.0f | mediana R$ %.0f" % (boleto.mean(), np.median(boleto)))
+=== md
+## 4.2 O pressuposto da normalidade
+
+O teste t pressupõe dados aproximadamente normais. O teste de Shapiro-Wilk
+verifica isso: p < 0,05 rejeita a normalidade.
+=== code
+p_normal = stats.shapiro(pix).pvalue
+normalidade_rejeitada = p_normal < 0.05
+print("Shapiro-Wilk no pix: p = %.3g  ->  %s" %
+      (p_normal, "não é normal" if normalidade_rejeitada else "pode ser normal"))
+=== md
+## 4.3 O teste certo
+
+Duas amostras **independentes**, **assimétricas**, sem normalidade: o teste
+certo é o não paramétrico de **Mann-Whitney** (compara a tendência central sem
+supor normal). É a sua escolha de projeto — grave-a abaixo.
+=== code
+u = stats.mannwhitneyu(pix, boleto, alternative="two-sided")
+print("Mann-Whitney: p = %.3g" % u.pvalue)
+
+teste_correto = "mann_whitney"      # Sua vez: t_student, mann_whitney ou qui_quadrado?
+=== md
+## 4.4 A prova
+=== code
+responder(4,
+          normalidade_rejeitada=bool(normalidade_rejeitada),
+          teste_correto=teste_correto,
+          ha_diferenca=bool(u.pvalue < 0.05))
+conferir(4)

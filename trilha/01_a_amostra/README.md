@@ -1,0 +1,52 @@
+# 1️⃣ A amostra
+
+> ⬅️ [README principal](../../README.md) · Etapa 1 de 9
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/01_a_amostra.ipynb` |
+| **Você constrói** | a estimativa com amostras diferentes |
+| **A prova** | `make conferir e=1` |
+| **Tempo** | cerca de 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Você quase nunca vê a população inteira — vê uma amostra. Esta etapa mostra quanta variação esperar de uma amostra para outra, e que essa variação segue uma regra (o erro-padrão cai com a raiz do tamanho da amostra).
+
+## 📺 Antes de começar (opcional)
+
+- [Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4&list=PLG3GQy8QFLFg)
+- [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra o JupyterLab e, na pasta `notebooks`, o `01_a_amostra.ipynb`.
+2. Rode cada célula com **Shift + Enter**, lendo o texto antes.
+3. Seção **1.1**: veja a média e o desvio reais da população.
+4. Seção **1.2**: sorteie amostras e repare que a média muda a cada uma.
+5. Seção **1.3**: compare o desvio observado das médias com o teórico (desvio / raiz de n).
+6. Rode a última seção (a conferência).
+
+## ✅ A prova
+
+```bash
+make conferir e=1
+```
+
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto o notebook não roda, a etapa reprova.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `dados/...csv nao existe` | Rode `make carregar` no terminal |
+| a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. Travou? `make gabarito e=1` roda o notebook |
+
+## ✅ Antes de seguir
+
+* [ ] Li o texto de cada seção, não só rodei as células
+* [ ] `make conferir e=1` deu ✅
+
+---
+
+# ➡️ Continue em [trilha/02_amostra_enviesada/README.md](../02_amostra_enviesada/README.md)

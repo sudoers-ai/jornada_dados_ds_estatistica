@@ -1,0 +1,49 @@
+=== md
+# Etapa 9 — Correlação e causa
+
+> Roteiro completo em trilha/09_correlacao_e_causa/README.md
+
+O desconto ajuda ou atrapalha? Na conta agregada, pedidos com desconto gastam
+**menos** — parece que o desconto é ruim. Mas dentro de **cada estado** o
+desconto aumenta o gasto. Os dois não podem estar certos: é o paradoxo de
+Simpson, causado por um **confundidor** (o estado).
+=== code
+import statsmodels.formula.api as smf
+from liga import desconto, responder, conferir
+d = desconto()
+=== md
+## 9.1 A conta ingênua
+
+Regressão do valor sobre o desconto, sem olhar mais nada.
+=== code
+ingenuo = smf.ols("valor ~ desconto", data=d).fit().params["desconto"]
+print("efeito do desconto (sem ajustar): %+.1f" % ingenuo)
+=== md
+## 9.2 O confundidor
+
+Os estados mais baratos são os que mais dão desconto. Então "ter desconto" vem
+junto de "ser de um estado barato" — e a conta ingênua mistura as duas coisas.
+=== code
+import pandas as pd
+print(d.groupby("estado").agg(
+    ticket_medio=("valor", "mean"),
+    uso_desconto=("desconto", "mean")).round(2))
+=== md
+## 9.3 Ajustando pelo estado
+
+Controlando o estado, o efeito do desconto aparece do jeito certo: positivo, e
+perto do que foi plantado.
+=== code
+ajustado = smf.ols("valor ~ desconto + C(estado)", data=d).fit().params["desconto"]
+print("efeito do desconto (ajustado por estado): %+.1f" % ajustado)
+=== md
+Correlação não é causa: sem o confundidor na conta, o sinal se inverteu.
+Nenhum teste conserta um desenho que esquece uma variável que importa.
+
+## 9.4 A prova
+=== code
+responder(9,
+          efeito_ingenuo=float(ingenuo),
+          efeito_ajustado=float(ajustado),
+          sinal_inverte=bool(ingenuo < 0 and ajustado > 0))
+conferir(9)

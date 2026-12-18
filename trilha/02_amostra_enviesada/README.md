@@ -1,0 +1,51 @@
+# 2️⃣ A amostra enviesada
+
+> ⬅️ [etapa anterior](../01_a_amostra/README.md) · Etapa 2 de 9
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/02_amostra_enviesada.ipynb` |
+| **Você constrói** | o erro de ouvir só quem respondeu |
+| **A prova** | `make conferir e=2` |
+| **Tempo** | cerca de 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Tamanho não conserta amostra torta. Se você ouve só quem quis responder, a conta sai viesada — e mais respostas só deixam o número errado mais "confiante". Aqui medimos o viés contra a população inteira.
+
+## 📺 Antes de começar (opcional)
+
+- [Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4&list=PLG3GQy8QFLFg)
+- [Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra o JupyterLab e, na pasta `notebooks`, o `02_amostra_enviesada.ipynb`.
+2. Rode cada célula com **Shift + Enter**, lendo o texto antes.
+3. Seção **2.1**: veja quem respondeu à pesquisa.
+4. Seção **2.2**: compare a média dos respondentes com a média real da base e meça o viés.
+5. Rode a última seção (a conferência).
+
+## ✅ A prova
+
+```bash
+make conferir e=2
+```
+
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto o notebook não roda, a etapa reprova.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `dados/...csv nao existe` | Rode `make carregar` no terminal |
+| a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. Travou? `make gabarito e=2` roda o notebook |
+
+## ✅ Antes de seguir
+
+* [ ] Li o texto de cada seção, não só rodei as células
+* [ ] `make conferir e=2` deu ✅
+
+---
+
+# ➡️ Continue em [trilha/03_intervalo_de_confianca/README.md](../03_intervalo_de_confianca/README.md)

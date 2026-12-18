@@ -1,0 +1,46 @@
+=== md
+# Etapa 3 — Intervalo de confiança
+
+> Roteiro completo em trilha/03_intervalo_de_confianca/README.md
+
+Um número sozinho ("ticket médio R$ 820") esconde a incerteza. O **intervalo de
+confiança** diz a faixa onde a média real provavelmente está. "95% de confiança"
+é uma promessa sobre o **método**: se você repetisse a coleta muitas vezes,
+cerca de 95% dos intervalos conteriam o valor real.
+=== code
+import numpy as np
+from liga import populacao, simulacoes, responder, conferir
+valores = populacao()["valor"].to_numpy()
+=== md
+## 3.1 O intervalo de uma amostra
+
+Pegue uma amostra e calcule o intervalo de 95% pela distribuição t de Student
+(o desvio vem da própria amostra).
+=== code
+amostra = simulacoes.amostra_exemplo(valores, n=120)
+media, baixo, alto = simulacoes.ic_media(amostra)
+print("média da amostra: R$ %.2f" % media)
+print("IC 95%% (t):  R$ %.2f  a  R$ %.2f" % (baixo, alto))
+print("média real da população: R$ %.2f" % valores.mean())
+=== md
+## 3.2 O mesmo intervalo, por bootstrap
+
+Sem fórmula: reamostre a sua amostra com reposição milhares de vezes e olhe os
+percentis 2,5% e 97,5% das médias. Dá quase o mesmo — e funciona para contas
+onde a fórmula não existe.
+=== code
+mb, lo_b, hi_b = simulacoes.ic_bootstrap(amostra)
+print("IC 95%% (bootstrap):  R$ %.2f  a  R$ %.2f" % (lo_b, hi_b))
+=== md
+## 3.3 A promessa dos 95%
+
+Repita a coleta 2000 vezes e conte quantos intervalos contêm a média real. Tem
+que ficar perto de 95%.
+=== code
+cobertura = simulacoes.cobertura_ic(valores, n=120)
+print("cobertura observada: %.1f%%" % (100 * cobertura))
+=== md
+## 3.4 A prova
+=== code
+responder(3, cobertura=float(cobertura), ic_baixo=float(baixo), ic_alto=float(alto))
+conferir(3)

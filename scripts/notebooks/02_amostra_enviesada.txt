@@ -1,0 +1,45 @@
+=== md
+# Etapa 2 — A amostra enviesada
+
+> Roteiro completo em trilha/02_amostra_enviesada/README.md
+
+Tamanho grande não conserta amostra torta. Se você ouve só quem **quis**
+responder, a conta inteira sai viesada — e mais respostas só deixam o número
+errado mais "confiante". Aqui a pesquisa de satisfação ouviu mais quem estava
+satisfeito.
+=== code
+from liga import pesquisa, responder, conferir
+=== md
+## 2.1 A pesquisa
+
+Cada cliente tem uma satisfação verdadeira (0 a 10). A coluna \respondeu\ diz
+quem respondeu à pesquisa. Como plantamos a satisfação de **todo mundo**, dá
+para medir o viés contra a população — coisa que no mundo real você não teria.
+=== code
+pes = pesquisa()
+print("clientes na base:", len(pes))
+print("responderam:", int(pes["respondeu"].sum()),
+      "(%.0f%%)" % (100 * pes["respondeu"].mean()))
+pes.head()
+=== md
+## 2.2 Quem respondeu não é quem existe
+=== code
+media_base = pes["satisfacao"].mean()
+media_resp = pes.loc[pes["respondeu"], "satisfacao"].mean()
+vies = media_resp - media_base
+print("satisfação média da base inteira: %.2f" % media_base)
+print("satisfação média dos respondentes: %.2f" % media_resp)
+print("viés: %+.2f" % vies)
+=== md
+A pesquisa diz um número mais alto do que a verdade. Quem está insatisfeito
+some da conta — o clássico viés de não resposta. O conserto não é "pesquisar
+mais"; é alcançar quem não respondeu (ou ao menos declarar o limite).
+
+## 2.3 A prova
+=== code
+responder(2,
+          media_base=float(media_base),
+          media_respondentes=float(media_resp),
+          vies=float(vies),
+          pesquisa_superestima=bool(vies > 0))
+conferir(2)

@@ -1,0 +1,227 @@
+{
+ "1": {
+  "titulo": "A amostra",
+  "itens": {
+   "media_populacao": {
+    "tipo": "numero",
+    "valor": 19038.5558,
+    "rel": 0.01,
+    "texto": "a media verdadeira da populacao"
+   },
+   "media_das_medias": {
+    "tipo": "numero",
+    "valor": 19100.565366,
+    "rel": 0.03,
+    "texto": "a media das medias das amostras"
+   },
+   "desvio_das_medias": {
+    "tipo": "numero",
+    "valor": 1584.5598447446896,
+    "rel": 0.15,
+    "texto": "a variacao das medias (~ desvio/raiz(n))",
+    "dica": "o desvio-padrao das medias das amostras tem que bater com dp_populacao/sqrt(n)"
+   }
+  }
+ },
+ "2": {
+  "titulo": "A amostra enviesada",
+  "itens": {
+   "media_respondentes": {
+    "tipo": "numero",
+    "valor": 7.6389,
+    "rel": 0.01,
+    "texto": "a satisfacao media de quem respondeu"
+   },
+   "media_base": {
+    "tipo": "numero",
+    "valor": 6.4447,
+    "rel": 0.01,
+    "texto": "a satisfacao media da base inteira"
+   },
+   "vies": {
+    "tipo": "numero",
+    "valor": 1.1942,
+    "tol": 0.12,
+    "texto": "o vies (respondentes - base), medido contra a populacao",
+    "dica": "e a diferenca entre a media dos respondentes e a media verdadeira da base"
+   },
+   "pesquisa_superestima": {
+    "tipo": "flag",
+    "valor": true,
+    "texto": "a pesquisa superestima a satisfacao"
+   }
+  }
+ },
+ "3": {
+  "titulo": "Intervalo de confianca",
+  "itens": {
+   "cobertura": {
+    "tipo": "numero",
+    "valor": 0.9555,
+    "tol": 0.03,
+    "texto": "fracao dos IC de 95% que contem a media real (~0,95)",
+    "dica": "use o t de Student com o desvio da amostra (ddof=1); cerca de 95% tem que conter"
+   },
+   "ic_baixo": {
+    "tipo": "numero",
+    "valor": 16037.7228,
+    "rel": 0.03,
+    "texto": "o limite inferior do IC da amostra-exemplo"
+   },
+   "ic_alto": {
+    "tipo": "numero",
+    "valor": 20369.9284,
+    "rel": 0.03,
+    "texto": "o limite superior do IC da amostra-exemplo"
+   }
+  }
+ },
+ "4": {
+  "titulo": "Testes e pressupostos",
+  "itens": {
+   "normalidade_rejeitada": {
+    "tipo": "flag",
+    "valor": true,
+    "texto": "o teste de normalidade rejeita a normal (dados assimetricos)"
+   },
+   "teste_correto": {
+    "tipo": "escolha",
+    "valor": "mann_whitney",
+    "texto": "o teste certo para comparar os dois grupos",
+    "dica": "amostras independentes e assimetricas, sem normalidade: use o nao parametrico"
+   },
+   "ha_diferenca": {
+    "tipo": "flag",
+    "valor": true,
+    "texto": "ha diferenca entre pix e boleto (p < 0,05)"
+   }
+  }
+ },
+ "5": {
+  "titulo": "Efeito, poder e comparacoes multiplas",
+  "itens": {
+   "n_por_grupo": {
+    "tipo": "numero",
+    "valor": 175,
+    "tol": 3,
+    "texto": "tamanho de amostra por grupo para poder 0,80 (d=0,3)"
+   },
+   "poder_simulado": {
+    "tipo": "numero",
+    "valor": 0.798,
+    "tol": 0.05,
+    "texto": "o poder simulado com esse n (~0,80)"
+   },
+   "fwer_sem_correcao": {
+    "tipo": "numero",
+    "valor": 0.637,
+    "tol": 0.08,
+    "texto": "falso positivo em 20 testes A/A, sem correcao"
+   },
+   "fwer_com_correcao": {
+    "tipo": "numero",
+    "valor": 0.0475,
+    "tol": 0.03,
+    "texto": "falso positivo com Bonferroni (~0,05)",
+    "dica": "divida o alpha pelo numero de testes (alpha/m)"
+   }
+  }
+ },
+ "6": {
+  "titulo": "Regressao",
+  "itens": {
+   "intercepto": {
+    "tipo": "numero",
+    "valor": 30.0,
+    "tol": 7,
+    "texto": "o intercepto plantado"
+   },
+   "coef_qtd_itens": {
+    "tipo": "numero",
+    "valor": 18.0,
+    "tol": 2,
+    "texto": "o coeficiente de qtd_itens plantado"
+   },
+   "coef_peso_kg": {
+    "tipo": "numero",
+    "valor": 7.0,
+    "tol": 2,
+    "texto": "o coeficiente de peso_kg plantado"
+   },
+   "coef_premium": {
+    "tipo": "numero",
+    "valor": 120.0,
+    "tol": 9,
+    "texto": "o coeficiente de premium plantado"
+   }
+  }
+ },
+ "7": {
+  "titulo": "O teste A/B",
+  "itens": {
+   "efeito_ic": {
+    "tipo": "ic_contem",
+    "valor": 2.16,
+    "largura_max": 4.0,
+    "texto": "o IC de 95% da diferenca de conversao (pontos percentuais) contem o efeito plantado",
+    "dica": "bootstrap sorteando CLIENTES com reposicao: liga.diferenca_com_ic(df)"
+   },
+   "tratamento_melhor": {
+    "tipo": "flag",
+    "valor": true,
+    "texto": "o botao novo converte mais (IC todo acima de zero)"
+   },
+   "guardrail_mudou": {
+    "tipo": "flag",
+    "valor": false,
+    "texto": "o guardrail (ticket de quem comprou) mudou?"
+   }
+  }
+ },
+ "8": {
+  "titulo": "Espiar antes da hora",
+  "itens": {
+   "fpr_fixo": {
+    "tipo": "numero",
+    "valor": 0.0465,
+    "tol": 0.02,
+    "texto": "falso positivo de UM teste no fim (~0,05)"
+   },
+   "fpr_espiando": {
+    "tipo": "numero",
+    "valor": 0.234,
+    "tol": 0.06,
+    "texto": "falso positivo de quem espia e para no primeiro p<0,05",
+    "dica": "testar a cada 20 amostras e parar cedo infla MUITO o falso positivo"
+   },
+   "espiar_infla": {
+    "tipo": "flag",
+    "valor": true,
+    "texto": "espiar infla o falso positivo (bem acima de 5%)"
+   }
+  }
+ },
+ "9": {
+  "titulo": "Correlacao e causa",
+  "itens": {
+   "efeito_ingenuo": {
+    "tipo": "numero",
+    "valor": -46.8543,
+    "tol": 6,
+    "texto": "o efeito do desconto SEM ajustar (enganoso, negativo)"
+   },
+   "efeito_ajustado": {
+    "tipo": "numero",
+    "valor": 25.0,
+    "tol": 5,
+    "texto": "o efeito do desconto AJUSTANDO por estado (o verdadeiro, positivo)",
+    "dica": "controle o estado (confundidor): o sinal se inverte e aparece o efeito real"
+   },
+   "sinal_inverte": {
+    "tipo": "flag",
+    "valor": true,
+    "texto": "sem ajustar, o sinal do efeito fica errado (paradoxo de Simpson)"
+   }
+  }
+ }
+}

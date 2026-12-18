@@ -1,0 +1,51 @@
+# 9️⃣ Correlação e causa
+
+> ⬅️ [etapa anterior](../08_espiar_antes_da_hora/README.md) · Etapa 9 de 9
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/09_correlacao_e_causa.ipynb` |
+| **Você constrói** | o paradoxo de Simpson e o confundidor escondido |
+| **A prova** | `make conferir e=9` |
+| **Tempo** | cerca de 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+O desconto ajuda ou atrapalha? Na conta agregada ele parece ruim; dentro de cada estado, ajuda. Os dois não podem estar certos: é o paradoxo de Simpson, causado por um confundidor (o estado). Correlação não é causa.
+
+## 📺 Antes de começar (opcional)
+
+- [Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra o JupyterLab e, na pasta `notebooks`, o `09_correlacao_e_causa.ipynb`.
+2. Rode cada célula com **Shift + Enter**, lendo o texto antes.
+3. Seção **9.1**: a conta ingênua (enganosa).
+4. Seção **9.2**: o confundidor (o estado).
+5. Seção **9.3**: ajuste pelo estado e veja o efeito verdadeiro aparecer.
+6. Rode a última seção (a conferência).
+
+## ✅ A prova
+
+```bash
+make conferir e=9
+```
+
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto o notebook não roda, a etapa reprova.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `dados/...csv nao existe` | Rode `make carregar` no terminal |
+| a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. Travou? `make gabarito e=9` roda o notebook |
+
+## ✅ Antes de seguir
+
+* [ ] Li o texto de cada seção, não só rodei as células
+* [ ] `make conferir e=9` deu ✅
+
+---
+
+# 🏁 Trilha completa! Siga para os [desafios](../../desafios/desafios.md) e os [chamados do dia a dia](../../README.md).

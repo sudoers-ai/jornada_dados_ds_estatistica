@@ -1,0 +1,51 @@
+# 3️⃣ Intervalo de confiança
+
+> ⬅️ [etapa anterior](../02_amostra_enviesada/README.md) · Etapa 3 de 9
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/03_intervalo_de_confianca.ipynb` |
+| **Você constrói** | o ticket médio com a incerteza, também por bootstrap |
+| **A prova** | `make conferir e=3` |
+| **Tempo** | cerca de 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+Um número sozinho esconde a incerteza. O intervalo de confiança diz a faixa onde a média real provavelmente está. "95% de confiança" é uma promessa sobre o método: repetindo a coleta, cerca de 95% dos intervalos contêm o valor real.
+
+## 📺 Antes de começar (opcional)
+
+- [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra o JupyterLab e, na pasta `notebooks`, o `03_intervalo_de_confianca.ipynb`.
+2. Rode cada célula com **Shift + Enter**, lendo o texto antes.
+3. Seção **3.1**: o intervalo de uma amostra pela distribuição t.
+4. Seção **3.2**: o mesmo, por bootstrap.
+5. Seção **3.3**: a simulação que confirma a cobertura de ~95%.
+6. Rode a última seção (a conferência).
+
+## ✅ A prova
+
+```bash
+make conferir e=3
+```
+
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto o notebook não roda, a etapa reprova.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `dados/...csv nao existe` | Rode `make carregar` no terminal |
+| a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. Travou? `make gabarito e=3` roda o notebook |
+
+## ✅ Antes de seguir
+
+* [ ] Li o texto de cada seção, não só rodei as células
+* [ ] `make conferir e=3` deu ✅
+
+---
+
+# ➡️ Continue em [trilha/04_testes_e_pressupostos/README.md](../04_testes_e_pressupostos/README.md)

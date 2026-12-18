@@ -1,0 +1,51 @@
+# 6️⃣ Regressão
+
+> ⬅️ [etapa anterior](../05_efeito_e_poder/README.md) · Etapa 6 de 9
+
+| | |
+|---|---|
+| **Notebook** | `notebooks/06_regressao.ipynb` |
+| **Você constrói** | o que explica o valor do pedido |
+| **A prova** | `make conferir e=6` |
+| **Tempo** | cerca de 30 minutos |
+
+## 🎯 Por que esta etapa existe
+
+A regressão responde "o que explica o valor do pedido, e quanto cada coisa pesa?". Aqui o valor foi construído por uma fórmula conhecida mais ruído — então dá para ver a regressão recuperar os coeficientes plantados.
+
+## 📺 Antes de começar (opcional)
+
+- [Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg)
+- [Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)
+
+## ▶️ Passo a passo
+
+1. Abra o JupyterLab e, na pasta `notebooks`, o `06_regressao.ipynb`.
+2. Rode cada célula com **Shift + Enter**, lendo o texto antes.
+3. Seção **6.1**: ajuste o modelo (statsmodels).
+4. Seção **6.2**: leia os coeficientes e veja que os IC contêm os valores plantados.
+5. Rode a última seção (a conferência).
+
+## ✅ A prova
+
+```bash
+make conferir e=6
+```
+
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto o notebook não roda, a etapa reprova.
+
+## 🆘 Se deu errado
+
+| O que apareceu | O que fazer |
+|---|---|
+| `dados/...csv nao existe` | Rode `make carregar` no terminal |
+| a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. Travou? `make gabarito e=6` roda o notebook |
+
+## ✅ Antes de seguir
+
+* [ ] Li o texto de cada seção, não só rodei as células
+* [ ] `make conferir e=6` deu ✅
+
+---
+
+# ➡️ Continue em [trilha/07_teste_ab/README.md](../07_teste_ab/README.md)

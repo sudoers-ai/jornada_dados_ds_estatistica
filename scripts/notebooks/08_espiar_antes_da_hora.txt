@@ -1,0 +1,39 @@
+=== md
+# Etapa 8 — Espiar antes da hora
+
+> Roteiro completo em trilha/08_espiar_antes_da_hora/README.md
+
+A tentação de todo A/B: ficar olhando o resultado e **parar assim que der
+significativo**. Isso parece inofensivo e é um dos erros mais caros — mesmo
+quando não há efeito nenhum, espiar faz o falso positivo disparar.
+=== code
+from liga import simulacoes, responder, conferir
+=== md
+## 8.1 Um teste no fim (jeito certo)
+
+Defina o tamanho antes, colete tudo, teste **uma vez** no fim. Sem efeito, a
+taxa de falso positivo fica nos 5% prometidos.
+=== code
+fixo = simulacoes.fpr_fixo(n=400, alpha=0.05)
+print("falso positivo (teste único no fim): %.1f%%" % (100 * fixo))
+=== md
+## 8.2 Espiando a cada 20 (jeito errado)
+
+Agora teste a cada 20 observações e pare no primeiro p < 0,05. Mesmos dados,
+mesmo "sem efeito" — e o falso positivo explode.
+=== code
+espiando = simulacoes.fpr_espiando(n=400, passo=20, alpha=0.05)
+print("falso positivo (espiando e parando cedo): %.1f%%" % (100 * espiando))
+print("espiar multiplicou o erro por %.1fx" % (espiando / fixo))
+=== md
+É por isso que o tamanho e a duração do experimento se fixam **antes**, e quem
+quer olhar no meio usa métodos próprios (testes sequenciais). Parar porque "deu
+certo" não é ciência, é escolher o acaso que agrada.
+
+## 8.3 A prova
+=== code
+responder(8,
+          fpr_fixo=float(fixo),
+          fpr_espiando=float(espiando),
+          espiar_infla=bool(espiando > 2 * fixo))
+conferir(8)

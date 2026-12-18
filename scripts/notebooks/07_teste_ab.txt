@@ -1,0 +1,54 @@
+=== md
+# Etapa 7 — O teste A/B
+
+> Roteiro completo em trilha/07_teste_ab/README.md
+
+"O botão novo aumentou as vendas em 8%." Aumentou mesmo, ou foi sorte? Esta é a
+etapa que a história pede. O experimento sorteou **clientes** (não visitas) para
+controle e tratamento. A métrica primária é a **conversão**; há um **guardrail**
+(o ticket de quem comprou) que não pode piorar.
+=== code
+from scipy import stats
+from liga import experimento_ab, diferenca_com_ic, teste_proporcao, responder, conferir
+ab = experimento_ab()
+ab.head()
+=== md
+## 7.1 A conversão de cada grupo
+=== code
+taxa_c, taxa_t, p = teste_proporcao(ab, "converteu")
+print("controle:   %.2f%% de conversão" % (100 * taxa_c))
+print("tratamento: %.2f%% de conversão" % (100 * taxa_t))
+print("teste de proporções: p = %.3g" % p)
+=== md
+## 7.2 O efeito, com intervalo de confiança
+
+A diferença pontual não basta: precisamos da incerteza. O intervalo vem do
+**bootstrap sorteando clientes** (a unidade do experimento), como na análise
+A/B do jornada_dados_mlops. Se o intervalo inteiro fica acima de zero, o efeito
+é real.
+=== code
+obs, baixo, alto = diferenca_com_ic(ab, "converteu")
+print("diferença: %+.2f pontos percentuais por 100 visitas" % obs)
+print("IC 95%%: %.2f a %.2f" % (baixo, alto))
+print("conclusão:", "o botão novo converte mais" if baixo > 0 else "inconclusivo")
+=== md
+## 7.3 O guardrail
+
+Um efeito bom na métrica primária não vale se estragar outra coisa. O ticket de
+quem comprou deve ficar igual nos dois grupos.
+=== code
+conv = ab[ab["converteu"] == 1]
+tc = conv.loc[conv["grupo"] == "controle", "ticket"]
+tt = conv.loc[conv["grupo"] == "tratamento", "ticket"]
+guard = stats.ttest_ind(tc, tt, equal_var=False).pvalue
+print("ticket controle R$ %.2f x tratamento R$ %.2f | p = %.3g" %
+      (tc.mean(), tt.mean(), guard))
+print("guardrail:", "mudou" if guard < 0.05 else "sem mudança")
+=== md
+## 7.4 A prova
+=== code
+responder(7,
+          efeito_ic=[float(baixo), float(alto)],
+          tratamento_melhor=bool(baixo > 0),
+          guardrail_mudou=bool(guard < 0.05))
+conferir(7)

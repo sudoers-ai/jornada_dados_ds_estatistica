@@ -1,0 +1,48 @@
+=== md
+# Etapa 5 — Efeito, poder e comparações múltiplas
+
+> Roteiro completo em trilha/05_efeito_e_poder/README.md
+
+Antes de rodar o teste, duas perguntas: de que **tamanho** é o efeito que vale
+a pena detectar, e **quantos** dados preciso para enxergá-lo? E depois: se eu
+olho vinte métricas, alguma vai dar "significativa" só por acaso.
+=== code
+from liga import simulacoes, responder, conferir
+=== md
+## 5.1 Tamanho de efeito e tamanho de amostra
+
+Queremos detectar um efeito de tamanho médio (d de Cohen = 0,3) com 80% de
+poder e 5% de significância. Quantas observações **por grupo**?
+=== code
+n = simulacoes.tamanho_amostra(0.3, alpha=0.05, poder=0.80)
+print("n por grupo:", n)
+=== md
+## 5.2 O poder, na prática
+
+Poder é a chance de o teste acusar o efeito quando ele existe. Simulando
+experimentos com esse n e esse efeito, a fração que rejeita H0 tem que chegar
+perto dos 80% planejados.
+=== code
+poder = simulacoes.poder_simulado(0.3, n)
+print("poder simulado: %.1f%%" % (100 * poder))
+=== md
+## 5.3 Vinte métricas, um alarme falso
+
+Olhar muitas métricas de uma vez multiplica o risco de um falso positivo. Com
+20 testes A/A (sem efeito nenhum), veja quantas vezes **pelo menos um** dá
+"significativo" — e como a correção de Bonferroni (alpha dividido pelo número
+de testes) traz isso de volta para perto de 5%.
+=== code
+sem = simulacoes.fwer(m=20, corrigir=False)
+com = simulacoes.fwer(m=20, corrigir=True)
+print("sem correção:  %.0f%% das vezes aparece um falso positivo" % (100 * sem))
+print("com Bonferroni: %.0f%%" % (100 * com))
+=== md
+## 5.4 A prova
+=== code
+responder(5,
+          n_por_grupo=int(n),
+          poder_simulado=float(poder),
+          fwer_sem_correcao=float(sem),
+          fwer_com_correcao=float(com))
+conferir(5)
