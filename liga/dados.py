@@ -4,7 +4,7 @@ Os dados da disciplina, lidos de dados/*.csv. Nos notebooks:
 
     from liga import populacao, pesquisa, pagamentos, regressao, experimento_ab, desconto
 
-Os arquivos sao gerados por gerador/estatistica.py, de forma deterministica
+Os arquivos sao gerados do momento + gerador/extensao_estatistica.py, de forma deterministica
 (mesma semente => mesmos dados). Para (re)gerar:
 
     make carregar            (ou make subir, na primeira vez)
@@ -21,10 +21,11 @@ TABELAS = ("populacao", "pesquisa", "pagamentos", "regressao", "experimento_ab",
 
 
 def gerar(semente=42):
-    """Materializa dados/*.csv a partir do gerador. Deterministico."""
-    from gerador.estatistica import gerar as _gerar
+    """Materializa dados/*.csv do momento + extensao. Deterministico."""
+    from liga.momento import carregar
+    from gerador.extensao_estatistica import gerar as _gerar
     os.makedirs(DADOS, exist_ok=True)
-    tabelas, _ = _gerar(semente)
+    tabelas, _ = _gerar(carregar(), semente)
     for nome, df in tabelas.items():
         df.to_csv(os.path.join(DADOS, nome + ".csv"), index=False)
     return list(tabelas)
@@ -39,7 +40,7 @@ def _ler(nome):
 
 
 def populacao():
-    """Todos os pedidos da Liga: a POPULACAO inteira (id_cliente, uf, categoria, valor)."""
+    """Todos os pedidos da Liga: a POPULACAO inteira (id_cliente, categoria, qtd_itens, valor)."""
     return _ler("populacao")
 
 

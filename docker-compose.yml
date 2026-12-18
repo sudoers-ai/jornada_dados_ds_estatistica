@@ -1,36 +1,62 @@
 # ==========================================================================
 # Liga Sudoers - Estatistica Aplicada e Pensamento Experimental
 #
-#   jupyter    JupyterLab com pandas, SciPy e statsmodels: onde voce trabalha
+#   liga-dados  entrega o momento (a foto da loja) num volume so de leitura
+#   jupyter     JupyterLab com pandas, SciPy e statsmodels: onde voce trabalha
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# Imagens da familia 2027.1 (nada e construido na sua maquina): veja liga.versao.
 # A porta so fica visivel na sua maquina (127.0.0.1).
-# Disciplina leve: um unico container, sem banco de dados.
+# Disciplina leve: sem banco de dados; os dados sao arquivos.
 # ==========================================================================
 name: jornada_dados_ds_estatistica
 
 services:
 
+  # Entrega o momento da Liga (pessoas, produtos, pedidos) num volume nomeado.
+  # Roda uma vez, copia e sai; o jupyter monta esse volume so para leitura.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    container_name: ds_estatistica_dados
+    command: ["sh", "-c", "mkdir -p /saida/${MOMENTO:-v1-padrao-2026-09} && cp -a /momento/${MOMENTO:-v1-padrao-2026-09}/. /saida/${MOMENTO:-v1-padrao-2026-09}/ && echo 'momento ${MOMENTO:-v1-padrao-2026-09} entregue'"]
+    environment:
+      MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
+    volumes:
+      - momento:/saida
+    networks: [ds_estatistica_net]
+
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_estatistica/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: ds_estatistica_jupyter
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
+      LIGA_MOMENTO: ${MOMENTO:-v1-padrao-2026-09}
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9201}:8888"
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--IdentityProvider.token=", "--ServerApp.password=",
+              "--ServerApp.root_dir=/app", "--LabApp.default_url=/lab/tree/notebooks"]
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
       timeout: 5s
       retries: 60
     networks: [ds_estatistica_net]
+
+volumes:
+  momento:
+    name: jornada_dados_ds_estatistica_momento
 
 networks:
   ds_estatistica_net:

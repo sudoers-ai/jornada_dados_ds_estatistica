@@ -13,10 +13,12 @@
 
 Você quase nunca vê a população inteira — vê uma amostra. Esta etapa mostra quanta variação esperar de uma amostra para outra, e que essa variação segue uma regra (o erro-padrão cai com a raiz do tamanho da amostra).
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4&list=PLG3GQy8QFLFg)
-- [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg)
+- [Aula 04 - Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4)
+- [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

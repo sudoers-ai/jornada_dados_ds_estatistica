@@ -1,6 +1,6 @@
 # Parei o teste quando deu significativo. Declaro o B vencedor?
 
-**De:** Felipe, de Growth
+**De:** Marina, do Marketing
 
 > Rodei o teste A/B do banner e fiquei acompanhando **todo dia**. No **4º dia** o B estava
 > ganhando com **p = 0,01**, parei na hora e declarei o B vencedor! Posso subir o B?

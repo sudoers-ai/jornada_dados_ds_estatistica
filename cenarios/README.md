@@ -41,25 +41,25 @@ Cada chamado é uma **análise**: o aluno lê os dados que o `abrir()` criou, co
 
 | | O chamado | Quem pediu |
 |---|---|---|
-| `j1` | "O ticket médio subiu, ou foi um cliente só?" | Marcos, do Comercial |
-| `j2` | "Trocamos o banner pela versão A?" | Paula, de Marketing |
-| `j3` | "O Acre converte 25%, foco lá?" | Rui, de Expansão |
+| `j1` | "O ticket médio subiu, ou foi um cliente só?" | Eduardo, da Diretoria Comercial |
+| `j2` | "Trocamos o banner pela versão A?" | Marina, do Marketing |
+| `j3` | "O Acre converte 25%, foco lá?" | Eduardo, da Diretoria Comercial |
 
 ## Os três do Pleno
 
 | | O chamado | Quem pediu |
 |---|---|---|
 | `p1` | "Deu positivo em uma de vinte métricas" | Bruno, de Produto |
-| `p2` | "O teste quase deu, o e-mail não funciona?" | Ana, de Growth |
-| `p3` | "A pesquisa deu satisfação 7,4" | Carla, do Suporte |
+| `p2` | "O teste quase deu, o e-mail não funciona?" | Marina, do Marketing |
+| `p3` | "A pesquisa deu satisfação 7,4" | Carla, do Atendimento |
 
 ## Os três do Sênior
 
 | | O chamado | Quem pediu |
 |---|---|---|
-| `s1` | "O desconto ajuda em todo estado e piora no total" | Diego, de Pricing |
-| `s2` | "O checkout novo converte mais, sobe pra todo mundo?" | Elisa, de Produto |
-| `s3` | "Parei o teste quando deu significativo" | Felipe, de Growth |
+| `s1` | "O desconto ajuda em todo estado e piora no total" | Rafaela, da Controladoria |
+| `s2` | "O checkout novo converte mais, sobe pra todo mundo?" | Bruno, de Produto |
+| `s3` | "Parei o teste quando deu significativo" | Marina, do Marketing |
 
 ## Testar
 

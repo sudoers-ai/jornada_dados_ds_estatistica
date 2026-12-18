@@ -37,7 +37,7 @@ basta rodar a célula, a conta tem que dar no que foi plantado.
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~2 GB de RAM livres e ~3 GB de disco (as imagens da família baixam uma vez)
 * [ ] Um navegador
 
 > **Você não precisa instalar Python, Jupyter, pandas, SciPy nem statsmodels.** Tudo roda num container.
@@ -82,13 +82,14 @@ make verificar
 
 Todas as linhas com ✅. Porta ocupada? O próprio comando diz qual linha do `.env` trocar.
 
-### 4. Suba o ambiente
+### 4. Instale as imagens e suba o ambiente
 
 ```bash
-make subir
+make instalar   # baixa as imagens da Liga (uma vez) e o momento dos dados
+make subir      # sobe o JupyterLab e prepara os dados
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e gera os dados (segundos). No fim, o endereço do JupyterLab.
+Na primeira vez, `make instalar` baixa as imagens da família 2027.1 (alguns minutos). Depois, `make subir` traz o momento da Liga e prepara os dados (segundos). No fim, o endereço do JupyterLab.
 
 ### 5. Abra o JupyterLab
 
@@ -103,6 +104,22 @@ make progresso
 ```
 
 Tudo "a fazer". Ao longo da trilha ele vai ficando verde.
+
+---
+
+## 📦 Imagens da Liga: instalar e atualizar
+
+Esta disciplina usa as imagens da **família 2027.1** da Liga (o JupyterLab e os dados já prontos) e um **momento** dos dados — a foto da loja em `v1-padrao-2026-09`, a mesma em todos os cursos. As versões ficam em `liga.versao` e não mudam no meio do curso.
+
+| Comando | O que faz |
+|---|---|
+| `make instalar` | baixa as imagens da família e o momento dos dados (uma vez) |
+| `make subir` | sobe o JupyterLab e prepara os dados do momento |
+| `make atualizar` | troca para uma versão nova (recusa se houver chamado aberto) |
+| `make restaurar-momento` | volta os dados ao momento original |
+| `make conferir-momento` | confere que os dados são os do momento instalado |
+
+> Você fica na versão que instalou. Um `git pull` **não** troca a sua versão sozinho: só `make atualizar` troca, e avisa antes.
 
 ---
 
@@ -154,7 +171,7 @@ aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior (`j1
 | `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
 
 > Quem é da Liga Sudoers abre os chamados pela **Jornada**, na tela **Meu trabalho**. Lá o chamado
-> tem relógio, cada dica mostra o preço antes de abrir e cada chamado resolvido vale 🪙 tokens de conhecimento da Liga.
+> tem relógio, cada dica mostra o preço antes de abrir e cada chamado resolvido vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
@@ -166,7 +183,7 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 trilha/        o roteiro passo a passo de cada etapa
 notebooks/     um notebook por etapa
 liga/          o código da disciplina (dados, simulações, experimento, conferência)
-gerador/       o universo da Liga Sudoers e o gerador de estatística (efeito plantado)
+gerador/       o universo da Liga Sudoers e a extensão de estatística (efeito plantado)
 carga/         gera os dados em dados/
 cenarios/      os chamados do dia a dia
 docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
@@ -174,21 +191,57 @@ docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-O [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg)
-é a base teórica. A parte de **Estatística e análise exploratória** acompanha esta disciplina; cada
-roteiro indica os vídeos da sua etapa. A lista:
+Cortes rápidos sobre regressão, correlação e vieses nos dados.
 
-- [Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q&list=PLG3GQy8QFLFg)
-- [Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg)
-- [Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4&list=PLG3GQy8QFLFg)
-- [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg)
-- [Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)
-- [O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4&list=PLG3GQy8QFLFg)
-- [Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg)
-- [Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY&list=PLG3GQy8QFLFg)
-- [Viés e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o&list=PLG3GQy8QFLFg)
+**Regressão linear**
+
+- [Regressão Linear: o modelo mais simples de todos](https://www.youtube.com/shorts/Xr8maR6dN74)
+- [Regressão Linear: e se os dados não forem lineares?](https://www.youtube.com/shorts/NIags87SazU)
+- [House Prices: entendendo a distribuição dos dados](https://www.youtube.com/shorts/rF3FS_5lBWg)
+- [Ajuste do Modelo Linear: RMSE e R²](https://www.youtube.com/shorts/iffnypx46Lo)
+- [Regressão na prática: consumo de energia (código)](https://www.youtube.com/shorts/3nsip2lLkR4)
+- [Quando a Regressão Linear NÃO funciona](https://www.youtube.com/shorts/ROlHHzoNxzU)
+- [Mínimos Quadrados: a reta que minimiza o erro](https://www.youtube.com/shorts/v5_YwGYgZyw)
+- [Regressão Linear: 3 Limitações que Quebram o seu Modelo](https://www.youtube.com/shorts/ED_7JidBIZg)
+- [Regressão Linear na prática: prevendo custos médicos](https://www.youtube.com/shorts/AcSMmpcDZQA)
+- [Mínimos Quadrados: como o Modelo Linear aprende](https://www.youtube.com/shorts/KgAh7O0o8WE)
+- [Regressão Linear no dia a dia: preço, vendas e consumo](https://www.youtube.com/shorts/yuvMQiV84wg)
+
+**Correlação**
+
+- [Correlação: quanto mais próximo de 1, mais forte](https://www.youtube.com/shorts/--VqBkeOmCg)
+
+**Estatística e vieses**
+
+- [Análise Estatística  Reduzindo Ignorância, Revelando o Futuro](https://www.youtube.com/shorts/HFWOvWpJG7I)
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg), a base teórica desta disciplina, que não ficaram em nenhuma etapa da trilha.
+
+**Estatística e análise exploratória**
+
+- [Aula 01 - Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q)
+- [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
+- [Aula 03 - A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes)
+- [Aula 07 - O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4)
+- [Aula 06 - Analise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro)
+- [Aula 09 - Fazendo EDA no Tintanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8)
+
+**Modelos e viés**
+
+- [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o)
+
+**A era da análise**
+
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube: isso ajuda e incentiva o trabalho do canal.
 

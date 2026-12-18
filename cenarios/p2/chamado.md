@@ -1,6 +1,6 @@
 # O teste "quase deu": o e-mail novo não funciona?
 
-**De:** Ana, de Growth
+**De:** Marina, do Marketing
 
 > Testei o e-mail novo contra o atual. A abertura foi de uns 30% no novo contra 23%
 > no atual, mas o teste deu **p = 0,08** — não passou de 0,05. Então **não funciona**,

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Os dados de estatistica da Liga Sudoers, com o EFEITO VERDADEIRO PLANTADO.
+EXTENSAO de estatistica da Liga Sudoers: os EFEITOS VERDADEIROS PLANTADOS.
 
 A diferenca desta disciplina para as outras: aqui o repositorio nao sabe so
 "qual e a tabela certa", ele sabe qual e a RESPOSTA certa. Cada conjunto e
@@ -8,28 +8,27 @@ construido com um efeito conhecido - uma diferenca de verdade entre dois
 grupos, um coeficiente, um vies de resposta - e a conferencia compara a
 CONCLUSAO do aluno com esse efeito plantado, com tolerancia.
 
-Reaproveita o gerador canonico (gerador/liga_sudoers_gen.py): os pedidos da
-populacao sao os mesmos pedidos da Liga (mesma semente 42, mesmo id 1). Em
-cima deles planta-se o que cada etapa precisa, sempre de forma DETERMINISTICA:
+Esta e uma EXTENSAO do momento: le o nucleo canonico da Liga (as pessoas e os
+pedidos do momento, ex. v1-padrao-2026-09, mesma semente 42, mesmo id 1) e,
+SEM alterar uma linha dele, acrescenta o que cada etapa precisa, de forma DETERMINISTICA:
 mesma semente => exatamente os mesmos dados e a mesma verdade.
 
-    from gerador.estatistica import gerar
-    tabelas, verdade = gerar()        # {nome: DataFrame}, {chave: valor plantado}
+    from liga.momento import carregar
+    from gerador.extensao_estatistica import gerar
+    tabelas, verdade = gerar(carregar())   # {nome: DataFrame}, {chave: valor}
 
-A data de referencia e a do gerador (hoje = 01/09/2026): nada de now()/today().
+A data de referencia e a do momento (hoje = 01/09/2026): nada de now()/today().
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
-from gerador.liga_sudoers_gen import gerar_universo
-
 SEMENTE = 42
 
 
 def _populacao_pedidos(u):
-    """Uma linha por pedido da Liga: cliente, UF, categoria principal e valor."""
+    """Uma linha por pedido da Liga: cliente, categoria principal e valor."""
     linhas = []
     for ped in u.pedidos:
         itens = ped["itens"]
@@ -37,7 +36,6 @@ def _populacao_pedidos(u):
         linhas.append({
             "id_pedido": ped["id"],
             "id_cliente": ped["id_pessoa"],
-            "uf": ped["auditoria"]["uf"],
             "categoria": principal["categoria"],
             "qtd_itens": sum(it["qtde"] for it in itens),
             "valor": round(float(ped["valor_total"]), 2),
@@ -46,8 +44,11 @@ def _populacao_pedidos(u):
     return df
 
 
-def gerar(semente: int = SEMENTE):
-    u = gerar_universo(semente=semente)
+def gerar(nucleo=None, semente: int = SEMENTE):
+    if nucleo is None:
+        from liga.momento import carregar
+        nucleo = carregar()
+    u = nucleo
     rng = np.random.default_rng(semente)
     tabelas, verdade = {}, {}
 
@@ -205,7 +206,8 @@ def gerar(semente: int = SEMENTE):
 
 
 if __name__ == "__main__":
-    tabs, verd = gerar()
+    from liga.momento import carregar
+    tabs, verd = gerar(carregar())
     import json
     for nome, df in tabs.items():
         print("%-16s %6d linhas  %s" % (nome, len(df), list(df.columns)))

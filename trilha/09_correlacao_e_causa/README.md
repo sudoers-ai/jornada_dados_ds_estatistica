@@ -13,9 +13,12 @@
 
 O desconto ajuda ou atrapalha? Na conta agregada ele parece ruim; dentro de cada estado, ajuda. Os dois não podem estar certos: é o paradoxo de Simpson, causado por um confundidor (o estado). Correlação não é causa.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)
+- [Correlação: quanto mais próximo de 1, mais forte](https://www.youtube.com/shorts/--VqBkeOmCg) — corte rápido
+- [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

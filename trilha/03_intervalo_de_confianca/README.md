@@ -13,9 +13,12 @@
 
 Um número sozinho esconde a incerteza. O intervalo de confiança diz a faixa onde a média real provavelmente está. "95% de confiança" é uma promessa sobre o método: repetindo a coleta, cerca de 95% dos intervalos contêm o valor real.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw&list=PLG3GQy8QFLFg)
+- [Análise Estatística  Reduzindo Ignorância, Revelando o Futuro](https://www.youtube.com/shorts/HFWOvWpJG7I) — corte rápido
+- [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
