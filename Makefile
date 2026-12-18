@@ -69,7 +69,7 @@ status:      ## onde eu parei? o container e o seu placar
 
 enderecos:   ## mostra o endereco para abrir no navegador
 	@echo ""
-	@echo "  JupyterLab   http://localhost:${PORTA_JUPYTER:-9201}"
+	@echo "  JupyterLab   http://localhost:$${PORTA_JUPYTER:-9201}"
 	@echo ""
 
 derruba:     ## para o container (MANTEM os dados e o seu trabalho)
