@@ -36,7 +36,7 @@ Cada chamado é uma **análise**: o aluno lê os dados que o `abrir()` criou, co
   recalcula o poder, o `p3` as médias; o `s1` ajusta por estado, o `s2` testa a primária e o
   guardrail, o `s3` refaz o teste no dado completo.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe de tokens.** O relógio, o preço das dicas e os tokens de conhecimento são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os três do Júnior

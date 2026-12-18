@@ -154,7 +154,7 @@ aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior (`j1
 | `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
 
 > Quem é da Liga Sudoers abre os chamados pela **Jornada**, na tela **Meu trabalho**. Lá o chamado
-> tem relógio, cada dica mostra o preço antes de abrir e cada chamado resolvido vale 🪙 moedas da Liga.
+> tem relógio, cada dica mostra o preço antes de abrir e cada chamado resolvido vale 🪙 tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 

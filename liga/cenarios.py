@@ -19,7 +19,7 @@ Cada chamado e uma pasta em cenarios/<c>/:
                           Recusa("...") quando falta um pre-requisito.
 
 O aluno grava a conclusao do chamado com entregar(c, ...), no fim do arquivo.
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe de tokens: o relogio e os tokens de conhecimento sao do app (Jornada).
 O estado fica em .cenarios.json e chamados/ (fora do git).
 """
 import datetime
