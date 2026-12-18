@@ -14,7 +14,7 @@ services:
   jupyter:
     build: ./ferramentas
     image: jornada_dados_ds_estatistica/ferramentas
-    container_name: estatistica_jupyter
+    container_name: ds_estatistica_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -30,8 +30,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 60
-    networks: [estatistica_net]
+    networks: [ds_estatistica_net]
 
 networks:
-  estatistica_net:
+  ds_estatistica_net:
     name: jornada_dados_ds_estatistica_net

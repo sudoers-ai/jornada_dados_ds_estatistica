@@ -30,7 +30,7 @@ porta_ocupada() {
   elif command -v lsof >/dev/null 2>&1; then lsof -iTCP:"$p" -sTCP:LISTEN >/dev/null 2>&1
   else (exec 3<>"/dev/tcp/127.0.0.1/$p") >/dev/null 2>&1; fi
 }
-if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx estatistica_jupyter; then
+if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx ds_estatistica_jupyter; then
   ok "porta $PORTA_JUPYTER (JupyterLab) em uso pelo proprio container — ja esta no ar"
 elif porta_ocupada "$PORTA_JUPYTER"; then
   erro "porta $PORTA_JUPYTER (JupyterLab) esta ocupada por outro programa."

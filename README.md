@@ -1,6 +1,8 @@
 # 📊 Liga Sudoers — Estatística Aplicada e Pensamento Experimental
 
-> Parte da **Jornada de Dados** (MBA Data Science, Advanced Analytics & Applied AI).
+<!-- JORNADA_NOME: pendente -->
+
+> Parte da **Jornada de Dados**.
 > Repositório **autocontido**: não depende de nenhum outro. Você só precisa de Docker e `make`.
 > Disciplina **leve**: roda folgado numa máquina de 8 GB.
 

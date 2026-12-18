@@ -16,5 +16,5 @@ linha "dados gerados"
 ls -la dados 2>&1 | head -20
 linha "onde o aluno esta na trilha (make status)"
 bash scripts/status.sh 2>&1 | sed 's/\x1b\[[0-9;]*m//g'
-linha "ultimas linhas do log: estatistica_jupyter"
-docker logs --tail 20 estatistica_jupyter 2>&1
+linha "ultimas linhas do log: ds_estatistica_jupyter"
+docker logs --tail 20 ds_estatistica_jupyter 2>&1

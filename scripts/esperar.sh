@@ -3,7 +3,7 @@
 set -uo pipefail
 V="\033[92m"; A="\033[93m"; R="\033[91m"; C="\033[90m"; F="\033[0m"
 
-ALVOS=(estatistica_jupyter)
+ALVOS=(ds_estatistica_jupyter)
 LIMITE=240
 
 estado() {
