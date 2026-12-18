@@ -13,10 +13,13 @@
 
 A regressão responde "o que explica o valor do pedido, e quanto cada coisa pesa?". Aqui o valor foi construído por uma fórmula conhecida mais ruído — então dá para ver a regressão recuperar os coeficientes plantados.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg)
-- [Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA&list=PLG3GQy8QFLFg)
+- [Regressão Linear: o modelo mais simples de todos](https://www.youtube.com/shorts/Xr8maR6dN74) — corte rápido
+- [Aula 01 - Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM)
+- [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
