@@ -16,6 +16,7 @@ Um número sozinho esconde a incerteza. O intervalo de confiança diz a faixa on
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [Análise Estatística  Reduzindo Ignorância, Revelando o Futuro](https://www.youtube.com/shorts/HFWOvWpJG7I) — corte rápido
 - [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
 <!-- videos:fim -->
 

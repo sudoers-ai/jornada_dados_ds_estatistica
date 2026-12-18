@@ -18,3 +18,11 @@ conclusão com `entregar("j1", subiu_de_verdade=False, mediana_semana=...)`.
 3. Procure os pedidos muito acima do normal: quantos são, e quanto pesam na média?
 4. Corrija a conclusão no `chamados/j1.py` e rode de novo.
 5. Confira: `make conferir c=j1`
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [House Prices: entendendo a distribuição dos dados](https://www.youtube.com/shorts/rF3FS_5lBWg) — corte rápido
+<!-- videos:fim -->
