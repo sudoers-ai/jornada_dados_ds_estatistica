@@ -20,13 +20,13 @@ def _ler():
     return pd.read_csv(os.path.join(problema("s3"), "visitas.csv"))
 
 
-def _p(df):
+def _p(df, correction=False):
     tab = df.groupby("grupo")["converteu"].agg(["sum", "count"])
     if set(tab.index) != {"A", "B"}:
         return 1.0
     a, b = tab.loc["A"], tab.loc["B"]
     tabela = np.array([[a["sum"], a["count"] - a["sum"]], [b["sum"], b["count"] - b["sum"]]])
-    return float(stats.chi2_contingency(tabela, correction=False).pvalue)
+    return float(stats.chi2_contingency(tabela, correction=correction).pvalue)
 
 
 def abrir():
@@ -53,7 +53,8 @@ def conferir(aberto_em):
     if datetime.datetime.fromisoformat(e["quando"]) < aberto_em:
         return [(False, "a conclusao foi gravada antes de abrir o chamado; rode o arquivo de novo")]
     df = _ler()
-    p_final = _p(df)
+    p_final = _p(df)                         # qui-quadrado sem correcao
+    p_final_yates = _p(df, correction=True)  # com correcao de Yates: os dois sao aceitos
     r = []
     if bool(e.get("vencedor_real")):
         r.append((False, "voce concluiu que o B venceu; no dado completo nao ha diferenca "
@@ -61,7 +62,7 @@ def conferir(aberto_em):
     else:
         r.append((True, "voce concluiu que NAO ha vencedor real: foi artefato de parar cedo"))
     pf = e.get("p_final")
-    if pf is None or abs(float(pf) - p_final) > 0.02:
+    if pf is None or min(abs(float(pf) - p_final), abs(float(pf) - p_final_yates)) > 0.02:
         r.append((False, "grave p_final: o teste com TODOS os 14 dias, que da %.3f" % p_final))
     elif float(pf) <= 0.05:
         r.append((False, "o p_final deveria passar de 0,05 (sem diferenca no completo): veja se usou os 14 dias"))

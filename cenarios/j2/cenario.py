@@ -16,10 +16,21 @@ def _ler():
 
 
 def _p_valor(df):
+    """p-valor de referencia (qui-quadrado sem correcao)."""
+    return _ps_validos(df)["sem correcao"]
+
+
+def _ps_validos(df):
+    """Tres metodos validos para comparar duas proporcoes, todos aceitos no conferir:
+    qui-quadrado sem correcao, qui-quadrado com correcao de Yates e o exato de Fisher."""
     tab = df.groupby("grupo")["converteu"].agg(["sum", "count"])
     a, b = tab.loc["A"], tab.loc["B"]
     tabela = np.array([[a["sum"], a["count"] - a["sum"]], [b["sum"], b["count"] - b["sum"]]])
-    return float(stats.chi2_contingency(tabela, correction=False).pvalue)
+    return {
+        "sem correcao": float(stats.chi2_contingency(tabela, correction=False).pvalue),
+        "Yates": float(stats.chi2_contingency(tabela, correction=True).pvalue),
+        "Fisher": float(stats.fisher_exact(tabela)[1]),
+    }
 
 
 def abrir():
@@ -43,7 +54,8 @@ def conferir(aberto_em):
     if datetime.datetime.fromisoformat(e["quando"]) < aberto_em:
         return [(False, "a conclusao foi gravada antes de abrir o chamado; rode o arquivo de novo")]
     df = _ler()
-    p = _p_valor(df)
+    ps = _ps_validos(df)
+    p = ps["sem correcao"]
     r = []
     if bool(e.get("a_vence")):
         r.append((False, "voce concluiu que A vence; com essa amostra a diferenca nao e significativa (p = %.2f)" % p))
@@ -52,7 +64,7 @@ def conferir(aberto_em):
     pv = e.get("p_valor")
     if pv is None:
         r.append((False, "grave tambem o p_valor que voce calculou"))
-    elif abs(float(pv) - p) > 0.05:
+    elif min(abs(float(pv) - pm) for pm in ps.values()) > 0.05:
         r.append((False, "o p_valor que voce gravou (%.3f) nao bate com o teste (%.3f)" % (float(pv), p)))
     elif float(pv) <= 0.05:
         r.append((False, "um p_valor <= 0,05 diria que ha diferenca; refaca o teste nas duas proporcoes"))
