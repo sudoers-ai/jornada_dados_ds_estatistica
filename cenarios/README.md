@@ -27,7 +27,7 @@ Cada chamado é uma **análise**: o aluno lê os dados que o `abrir()` criou, co
 
 ## As regras
 
-* **Nenhum atalho resolve.** `make gabarito`, `make carregar` e `make recomecar` não fecham
+* **Nenhum atalho resolve.** `make carregar` e `make recomecar` não fecham
   chamado: o problema fica numa pasta que o chamado cria.
 * **Só vale com o chamado aberto:** o `conferir` recusa quando o chamado não está aberto, e a
   entrega precisa ser posterior à abertura.

@@ -21,7 +21,6 @@ Todo `make` é um atalho para `docker compose`. Rode `make ajuda` para a lista c
 | `make conferir e=3` | confere a etapa 3 |
 | `make conferir` | confere todas |
 | `make progresso` | o seu placar |
-| `make gabarito e=3` | roda o notebook da etapa por você |
 | `make recomecar` | apaga as suas conclusões |
 
 ## Chamados

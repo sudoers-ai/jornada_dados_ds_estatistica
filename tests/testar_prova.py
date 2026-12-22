@@ -2,7 +2,7 @@
 """
 Prova publica da trilha SEM solucao: com o ambiente recem-subido e nada feito,
 nenhuma etapa pode passar. Serve ao make testar-sem-solucao e ao workflow
-publico (.github/workflows/provas.yml). Nao imprime solucao, gabarito nem saida
+publico (.github/workflows/provas.yml). Nao imprime solucao nem saida
 de consulta: so o nome da etapa e reprovado/aprovado.
 
     python tests/testar_prova.py
