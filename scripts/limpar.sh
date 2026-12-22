@@ -37,7 +37,7 @@ for v in $volumes; do
   printf "  volume     %-40s %s\n" "$v" "$o"
 done
 echo
-echo "  Os notebooks e a pasta entregas/ continuam."
+echo "  Os notebooks e as pastas saida/ e chamados/ continuam."
 echo "  Só quer encerrar? Use make derruba: ele mantém os dados e o seu trabalho."
 echo
 
