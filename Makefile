@@ -91,11 +91,11 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 # ---------------------------------------------------------------- provas
 conferir:    ## fiz certo? uma etapa (e=3), todas (make conferir) ou um chamado (c=j1)
 	@bash scripts/esperar.sh
-	@if [ -n "$(c)" ]; then $(PY) -m liga.cenarios conferir "$(c)"; else $(PY) -m liga.conferir $(e); fi
+	@if [ -n "$(c)" ]; then $(PY) -m liga.cenarios conferir "$(c)"; else $(PY) -W ignore::RuntimeWarning -m liga.conferir $(e); fi
 
 progresso:   ## o seu placar na trilha
 	@bash scripts/esperar.sh
-	@$(PY) -m liga.progresso
+	@$(PY) -W ignore::RuntimeWarning -m liga.progresso
 
 gabarito:    ## executa por voce o notebook de uma etapa (make gabarito e=4)
 	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
