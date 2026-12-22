@@ -63,11 +63,16 @@ Ubuntu (WSL)**, nunca no PowerShell.
 
 ### 1. Baixe o repositório
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_estatistica.git
 cd jornada_dados_ds_estatistica
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ### 2. Confira se você tem o `make`
 
