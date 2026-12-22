@@ -1,6 +1,7 @@
 # 📊 Liga Sudoers — Estatística Aplicada e Pensamento Experimental
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A vitória que pode ser sorte».** Você aprende a separar efeito de acaso, da amostra ao teste A/B, com o cuidado que evita a conclusão cara e errada.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_estatistica) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**.
 > Repositório **autocontido**: não depende de nenhum outro. Você só precisa de Docker e `make`.
