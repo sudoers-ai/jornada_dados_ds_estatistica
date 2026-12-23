@@ -35,7 +35,9 @@ A conferência compara a **sua conclusão** (gravada com `responder()`) com o ef
 | O que apareceu | O que fazer |
 |---|---|
 | `dados/...csv nao existe` | Rode `make carregar` no terminal |
-| a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. Travou? `make gabarito e=5` roda o notebook |
+| a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=5` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

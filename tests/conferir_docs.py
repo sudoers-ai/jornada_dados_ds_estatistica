@@ -7,7 +7,8 @@ Confere se a documentacao e os notebooks dizem a MESMA coisa. Roda sem Docker:
   1. todo link relativo e ancora interna citados nos .md existem;
   2. todo `make <alvo>` citado existe, e todo e=N e uma etapa;
   3. todo arquivo `pasta/arquivo` citado em codigo no texto existe;
-  4. os notebooks estao em dia com scripts/notebooks/ e SEM saida.
+  4. os notebooks estao em dia com scripts/notebooks/ e SEM saida;
+  5. nenhum arquivo nem alvo do Makefile de gabarito (ele fica so no privado).
 """
 import json
 import os
@@ -89,6 +90,19 @@ for fonte in arquivos(".txt"):
         erros.append("%s: desatualizado (rode make notebooks)" % nb)
     if any(c.get("outputs") or c.get("execution_count") for c in cel if c["cell_type"] == "code"):
         erros.append("%s: tem saida (rode make notebooks)" % nb)
+
+# gabarito: a resposta das etapas fica so no repositorio privado ------------
+for raiz, pastas, nomes in os.walk(RAIZ):
+    pastas[:] = [p for p in pastas if p not in (".git", "saida", "__pycache__", ".ipynb_checkpoints")]
+    for n in pastas + nomes:
+        if n.lower().startswith("gabarito"):
+            erros.append("%s: gabarito no repositorio publico (ele fica so no privado)"
+                         % os.path.relpath(os.path.join(raiz, n), RAIZ))
+for mk in ("Makefile", "liga.mk"):
+    if os.path.exists(os.path.join(RAIZ, mk)):
+        with open(os.path.join(RAIZ, mk), encoding="utf-8") as fh:
+            if re.search(r"^gabarito[a-zA-Z0-9_-]*:", fh.read(), re.M):
+                erros.append("%s: o alvo make gabarito voltou (o gabarito fica so no privado)" % mk)
 
 print("links: %d   comandos make: %d   etapas: %d" % (n_links, n_make, len(etapas)))
 for e in erros:

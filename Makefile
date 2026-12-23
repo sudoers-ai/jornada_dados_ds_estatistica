@@ -31,7 +31,7 @@ LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls -1 /momento 2>/dev/null | 
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        enderecos conferir progresso gabarito recomecar notebooks referencia testar-trilha testar-docs \
+        enderecos conferir progresso recomecar notebooks referencia testar-trilha testar-docs \
         cenario dica cenarios rodar testar-cenarios testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
@@ -97,10 +97,6 @@ progresso:   ## o seu placar na trilha
 	@bash scripts/esperar.sh
 	@$(PY) -W ignore::RuntimeWarning -m liga.progresso
 
-gabarito:    ## executa por voce o notebook de uma etapa (make gabarito e=4)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@$(PY) -m liga.gabarito $(e)
-
 recomecar:   ## apaga as SUAS conclusoes (saida/respostas.json) para refazer a trilha
 	@$(PY) -c "from liga.respostas import limpar; limpar(); print('conclusoes apagadas')"
 
@@ -159,6 +155,6 @@ testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados rep
 testar-com-solucao: subir ## (prova privada) com SOLUCOES=<pasta>: trilha e solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
-	@$(PY) tests/testar_trilha.py
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(PY) tests/testar_trilha.py
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs

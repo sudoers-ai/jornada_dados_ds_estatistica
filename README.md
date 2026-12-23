@@ -157,7 +157,6 @@ Tempo estimado: de 4 a 5 horas. O ambiente guarda o seu progresso entre uma aula
 make status          # o container e o placar: onde eu parei?
 make conferir e=4    # a etapa 4, item por item: fiz certo?
 make conferir        # todas
-make gabarito e=4    # travou? roda o notebook da etapa por você
 make recomecar       # apaga as suas conclusões para refazer do zero
 ```
 
