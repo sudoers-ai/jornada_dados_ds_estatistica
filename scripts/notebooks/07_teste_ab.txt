@@ -26,11 +26,24 @@ A diferença pontual não basta: precisamos da incerteza. O intervalo vem do
 **bootstrap sorteando clientes** (a unidade do experimento), como na análise
 A/B do jornada_dados_mlops. Se o intervalo inteiro fica acima de zero, o efeito
 é real.
+
+## ✋ Sua vez (cerca de 10 minutos)
+
+1. Calcule o intervalo de 95% da diferença de conversão com
+   `diferenca_com_ic(ab, "converteu")`, que devolve a diferença, o limite de
+   baixo e o limite de cima.
+2. Olhando o intervalo, decida: o botão novo converte mais? Escreva `True` ou
+   `False`.
 === code
-obs, baixo, alto = diferenca_com_ic(ab, "converteu")
-print("diferença: %+.2f pontos percentuais por 100 visitas" % obs)
-print("IC 95%%: %.2f a %.2f" % (baixo, alto))
-print("conclusão:", "o botão novo converte mais" if baixo > 0 else "inconclusivo")
+# ✋ SUA VEZ: troque os três None.
+baixo = None
+alto = None
+tratamento_melhor = None   # True ou False
+=== code
+if baixo is not None and alto is not None:
+    print("IC 95%%: %.2f a %.2f pontos percentuais" % (baixo, alto))
+else:
+    print("Falta a sua vez: calcule o intervalo na célula acima e rode de novo.")
 === md
 ## 7.3 O guardrail
 
@@ -48,7 +61,7 @@ print("guardrail:", "mudou" if guard < 0.05 else "sem mudança")
 ## 7.4 A prova
 === code
 responder(7,
-          efeito_ic=[float(baixo), float(alto)],
-          tratamento_melhor=bool(baixo > 0),
+          efeito_ic=None if baixo is None or alto is None else [float(baixo), float(alto)],
+          tratamento_melhor=tratamento_melhor,
           guardrail_mudou=bool(guard < 0.05))
 conferir(7)

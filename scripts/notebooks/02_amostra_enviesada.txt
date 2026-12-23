@@ -4,9 +4,9 @@
 > Roteiro completo em trilha/02_amostra_enviesada/README.md
 
 Tamanho grande não conserta amostra torta. Se você ouve só quem **quis**
-responder, a conta inteira sai viesada — e mais respostas só deixam o número
-errado mais "confiante". Aqui a pesquisa de satisfação ouviu mais quem estava
-satisfeito.
+responder, a conta inteira sai viesada, e mais respostas só deixam o número
+errado mais "confiante". Aqui você mede o quanto a pesquisa de satisfação da
+Liga se afasta da base inteira.
 === code
 from liga import pesquisa, responder, conferir
 === md
@@ -25,21 +25,34 @@ pes.head()
 ## 2.2 Quem respondeu não é quem existe
 === code
 media_base = pes["satisfacao"].mean()
-media_resp = pes.loc[pes["respondeu"], "satisfacao"].mean()
-vies = media_resp - media_base
 print("satisfação média da base inteira: %.2f" % media_base)
-print("satisfação média dos respondentes: %.2f" % media_resp)
-print("viés: %+.2f" % vies)
 === md
-A pesquisa diz um número mais alto do que a verdade. Quem está insatisfeito
-some da conta — o clássico viés de não resposta. O conserto não é "pesquisar
-mais"; é alcançar quem não respondeu (ou ao menos declarar o limite).
+## ✋ Sua vez (cerca de 5 minutos)
+
+A média da base inteira já está calculada. Calcule:
+
+- `media_resp`: a satisfação média **só de quem respondeu** (coluna `respondeu`);
+- `vies`: quanto essa média fica acima ou abaixo da base (respondentes menos base).
+=== code
+# ✋ SUA VEZ: troque os dois None pela sua conta.
+media_resp = None     # a média só de quem respondeu
+vies = None           # respondentes menos base
+=== code
+if media_resp is not None and vies is not None:
+    print("satisfação média dos respondentes: %.2f" % media_resp)
+    print("viés: %+.2f" % vies)
+else:
+    print("Falta a sua vez: calcule media_resp e vies na célula acima e rode de novo.")
+=== md
+Compare os dois números. Quando quem responde é diferente de quem existe, a conta
+sai torta: é o viés de não resposta. O conserto não é "pesquisar mais"; é alcançar
+quem não respondeu (ou ao menos declarar o limite).
 
 ## 2.3 A prova
 === code
 responder(2,
           media_base=float(media_base),
-          media_respondentes=float(media_resp),
-          vies=float(vies),
-          pesquisa_superestima=bool(vies > 0))
+          media_respondentes=media_resp,
+          vies=vies,
+          pesquisa_superestima=None if vies is None else bool(vies > 0))
 conferir(2)

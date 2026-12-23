@@ -16,27 +16,43 @@ reg.head()
 
 valor ~ qtd_itens + peso_kg + premium. Cada coeficiente é o efeito daquela
 variável **mantendo as outras fixas**.
+
+## ✋ Sua vez (cerca de 10 minutos)
+
+Ajuste essa regressão por mínimos quadrados com o statsmodels
+(`smf.ols(formula, data=reg).fit()`) e guarde o resultado em `modelo`.
 === code
-modelo = smf.ols("valor ~ qtd_itens + peso_kg + premium", data=reg).fit()
-print(modelo.summary().tables[1])
+# ✋ SUA VEZ: troque o None pelo modelo ajustado.
+modelo = None
+=== code
+if modelo is not None:
+    print(modelo.summary().tables[1])
+else:
+    print("Falta a sua vez: ajuste o modelo na célula acima e rode de novo.")
 === md
 ## 6.2 Ler os coeficientes
 
 Cada R$ a mais por item, por kg e por ser premium. Os intervalos de confiança
 dos coeficientes contêm os valores que plantamos: a regressão os recuperou.
 === code
-p = modelo.params
-print("intercepto:      %.1f" % p["Intercept"])
-print("por item:        %.1f" % p["qtd_itens"])
-print("por kg:          %.1f" % p["peso_kg"])
-print("premium:         %.1f" % p["premium"])
-print("R² = %.3f" % modelo.rsquared)
+coeficientes = {}
+if modelo is not None:
+    p = modelo.params
+    premium = [nome for nome in p.index if "premium" in nome]   # premium ou C(premium)[T.1]
+    if premium and all(nome in p.index for nome in ("Intercept", "qtd_itens", "peso_kg")):
+        print("intercepto:      %.1f" % p["Intercept"])
+        print("por item:        %.1f" % p["qtd_itens"])
+        print("por kg:          %.1f" % p["peso_kg"])
+        print("premium:         %.1f" % p[premium[0]])
+        print("R² = %.3f" % modelo.rsquared)
+        coeficientes = dict(intercepto=float(p["Intercept"]),
+                            coef_qtd_itens=float(p["qtd_itens"]),
+                            coef_peso_kg=float(p["peso_kg"]),
+                            coef_premium=float(p[premium[0]]))
+    else:
+        print("O modelo precisa do intercepto e das três variáveis: use a fórmula valor ~ qtd_itens + peso_kg + premium.")
 === md
 ## 6.3 A prova
 === code
-responder(6,
-          intercepto=float(p["Intercept"]),
-          coef_qtd_itens=float(p["qtd_itens"]),
-          coef_peso_kg=float(p["peso_kg"]),
-          coef_premium=float(p["premium"]))
+responder(6, **coeficientes)
 conferir(6)

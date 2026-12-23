@@ -19,12 +19,23 @@ print("falso positivo (teste único no fim): %.1f%%" % (100 * fixo))
 === md
 ## 8.2 Espiando a cada 20 (jeito errado)
 
-Agora teste a cada 20 observações e pare no primeiro p < 0,05. Mesmos dados,
-mesmo "sem efeito" — e o falso positivo explode.
+Agora alguém testa a cada 20 observações e para no primeiro p < 0,05. Mesmos
+dados, mesmo "sem efeito". O que acontece com o falso positivo?
+
+## ✋ Sua vez (cerca de 10 minutos)
+
+Antes de rodar, escreva no papel o seu palpite. Depois meça: use
+`simulacoes.fpr_espiando` com 400 observações, olhando a cada 20 e com alpha de
+0,05. Guarde em `espiando`.
 === code
-espiando = simulacoes.fpr_espiando(n=400, passo=20, alpha=0.05)
-print("falso positivo (espiando e parando cedo): %.1f%%" % (100 * espiando))
-print("espiar multiplicou o erro por %.1fx" % (espiando / fixo))
+# ✋ SUA VEZ: troque o None pela taxa medida.
+espiando = None
+=== code
+if espiando is not None:
+    print("falso positivo (espiando e parando cedo): %.1f%%" % (100 * espiando))
+    print("em relação ao teste único: %.1fx" % (espiando / fixo))
+else:
+    print("Falta a sua vez: meça o falso positivo na célula acima e rode de novo.")
 === md
 É por isso que o tamanho e a duração do experimento se fixam **antes**, e quem
 quer olhar no meio usa métodos próprios (testes sequenciais). Parar porque "deu
@@ -34,6 +45,6 @@ certo" não é ciência, é escolher o acaso que agrada.
 === code
 responder(8,
           fpr_fixo=float(fixo),
-          fpr_espiando=float(espiando),
-          espiar_infla=bool(espiando > 2 * fixo))
+          fpr_espiando=None if espiando is None else float(espiando),
+          espiar_infla=None if espiando is None else bool(espiando > 2 * fixo))
 conferir(8)

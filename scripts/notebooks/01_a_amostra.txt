@@ -11,7 +11,7 @@ variação segue uma regra (o desvio das médias ~ desvio da população / raiz 
 import numpy as np
 import matplotlib.pyplot as plt
 
-from liga import populacao, simulacoes, responder, conferir
+from liga import populacao, responder, conferir
 === md
 ## 1.1 A população
 
@@ -38,28 +38,40 @@ for i in range(5):
 ## 1.3 A distribuição das médias
 
 Repetindo 2000 vezes, as médias das amostras formam uma distribuição. O
-**desvio-padrão** dessa distribuição é o *erro-padrão* — o quanto a sua
+**desvio-padrão** dessa distribuição é o *erro-padrão*: o quanto a sua
 estimativa costuma errar. O teorema central do limite diz que ele vale
 aproximadamente **desvio da população / raiz de n**.
-=== code
-ep = simulacoes.erro_padrao_amostral(valores, n=60)
-print("média das médias:        R$ %.2f" % ep["media_das_medias"])
-print("desvio das médias (obs): R$ %.2f" % ep["desvio_das_medias"])
-print("erro-padrão teórico:     R$ %.2f" % ep["erro_padrao_teorico"])
 
-medias = [np.random.default_rng(k).choice(valores, 60, replace=False).mean() for k in range(2000)]
-plt.hist(medias, bins=40)
-plt.axvline(media_pop, color="red", label="média real")
-plt.title("médias de 2000 amostras de 60 pedidos"); plt.legend(); plt.show()
+## ✋ Sua vez (cerca de 10 minutos)
+
+Sorteie **2000 amostras de 60 pedidos**, do mesmo jeito da seção 1.2, e guarde a
+**média de cada uma** na lista `medias`. Sem ela, a etapa não passa.
+=== code
+# ✋ SUA VEZ: preencha a lista com 2000 médias, uma por amostra de 60 pedidos.
+medias = []
+=== code
+media_das_medias = desvio_das_medias = None
+if len(medias) > 1:
+    media_das_medias = float(np.mean(medias))
+    desvio_das_medias = float(np.std(medias, ddof=1))
+    print("média das médias:        R$ %.2f" % media_das_medias)
+    print("desvio das médias (obs): R$ %.2f" % desvio_das_medias)
+    print("erro-padrão teórico:     R$ %.2f" % (valores.std(ddof=0) / np.sqrt(60)))
+    plt.hist(medias, bins=40)
+    plt.axvline(media_pop, color="red", label="média real")
+    plt.title("médias de %d amostras de 60 pedidos" % len(medias)); plt.legend(); plt.show()
+else:
+    print("Falta a sua vez: preencha a lista medias na célula acima e rode de novo.")
 === md
-O desvio observado das médias bate com o teórico: é a variação que a teoria
-prevê. Dobrar o tamanho da amostra não corta o erro pela metade — corta por
+Compare o desvio observado das médias com o teórico: é a variação que a teoria
+prevê. Dobrar o tamanho da amostra não corta o erro pela metade, corta por
 raiz de 2. É por isso que a quarta casa decimal é cara.
 
 ## 1.4 A prova
 === code
 responder(1,
           media_populacao=float(media_pop),
-          media_das_medias=ep["media_das_medias"],
-          desvio_das_medias=ep["desvio_das_medias"])
+          media_das_medias=media_das_medias,
+          desvio_das_medias=desvio_das_medias,
+          n_amostras=len(medias) if len(medias) > 1 else None)
 conferir(1)

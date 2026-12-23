@@ -107,7 +107,7 @@ notebooks:   ## (manutencao) gera notebooks/*.ipynb a partir de scripts/notebook
 referencia:  ## (manutencao) regera liga/referencia.json a partir do efeito plantado
 	@$(NO_JUPYTER) python scripts/gerar_referencia.py
 
-testar-trilha: ## (manutencao) executa todos os notebooks, em ordem, e confere
+testar-trilha: ## (manutencao) executa os notebooks com a «Sua vez» preenchida e confere
 	@$(PY) tests/testar_trilha.py $(args)
 
 testar-docs: ## (manutencao) confere docs e a familia de imagens (sentinela)
@@ -147,12 +147,16 @@ guarda-apagar:
 	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
 	  exit 1
 
-testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem solucao + confere docs
+testar-sem-solucao: guarda-apagar subir ## (prova publica) notebooks como vem e chamados reprovam + confere docs
+	@$(PY) tests/testar_conferencia.py
 	@$(PY) tests/testar_prova.py
 	@$(MAKE) --no-print-directory testar-cenarios
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: subir ## (prova privada) com SOLUCOES=<pasta>: trilha e solucoes aprovam, erradas reprovam
+tem-solucao:
+	@test -f "$(SOLUCOES)/trilha/liga/gabarito.py" || { echo "Falta a solução da trilha: SOLUCOES/trilha/liga/gabarito.py (make testar-com-solucao SOLUCOES=<pasta>)"; exit 1; }
+
+testar-com-solucao: tem-solucao subir ## (prova privada) com SOLUCOES=<pasta>: trilha e solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(PY) tests/testar_trilha.py

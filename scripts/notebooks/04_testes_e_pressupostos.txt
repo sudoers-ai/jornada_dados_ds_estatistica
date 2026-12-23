@@ -37,19 +37,32 @@ print("Shapiro-Wilk no pix: p = %.3g  ->  %s" %
 === md
 ## 4.3 O teste certo
 
-Duas amostras **independentes**, **assimétricas**, sem normalidade: o teste
-certo é o não paramétrico de **Mann-Whitney** (compara a tendência central sem
-supor normal). É a sua escolha de projeto — grave-a abaixo.
-=== code
-u = stats.mannwhitneyu(pix, boleto, alternative="two-sided")
-print("Mann-Whitney: p = %.3g" % u.pvalue)
+Cada teste responde a um tipo de dado. São três candidatos: o t de Student, o
+Mann-Whitney e o qui-quadrado. Pense no que você viu nas seções 4.1 e 4.2: os dois
+grupos são independentes? Os valores são números ou categorias? A distribuição
+parece normal?
 
-teste_correto = "mann_whitney"      # Sua vez: t_student, mann_whitney ou qui_quadrado?
+## ✋ Sua vez (cerca de 10 minutos)
+
+1. Escreva em `teste_correto` o nome do teste que serve aqui:
+   `"t_student"`, `"mann_whitney"` ou `"qui_quadrado"`.
+2. Rode esse teste (em `scipy.stats`) comparando `pix` com `boleto` e guarde o
+   p-valor em `p_valor`.
+=== code
+# ✋ SUA VEZ: troque os dois None.
+teste_correto = None   # "t_student", "mann_whitney" ou "qui_quadrado"
+p_valor = None         # o p-valor do teste que você escolheu
+=== code
+if teste_correto is not None and p_valor is not None:
+    print("teste escolhido: %s | p = %.3g" % (teste_correto, p_valor))
+else:
+    print("Falta a sua vez: preencha teste_correto e p_valor na célula acima e rode de novo.")
 === md
 ## 4.4 A prova
 === code
 responder(4,
           normalidade_rejeitada=bool(normalidade_rejeitada),
           teste_correto=teste_correto,
-          ha_diferenca=bool(u.pvalue < 0.05))
+          p_valor=p_valor,
+          ha_diferenca=None if p_valor is None else bool(p_valor < 0.05))
 conferir(4)

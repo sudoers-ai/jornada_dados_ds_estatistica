@@ -20,6 +20,12 @@
     "rel": 0.15,
     "texto": "a variacao das medias (~ desvio/raiz(n))",
     "dica": "o desvio-padrao das medias das amostras tem que bater com dp_populacao/sqrt(n)"
+   },
+   "n_amostras": {
+    "tipo": "minimo",
+    "valor": 2000,
+    "novo": true,
+    "texto": "quantas amostras voce sorteou"
    }
   }
  },
@@ -48,7 +54,7 @@
    "pesquisa_superestima": {
     "tipo": "flag",
     "valor": true,
-    "texto": "a pesquisa superestima a satisfacao"
+    "texto": "se a pesquisa superestima a satisfacao"
    }
   }
  },
@@ -82,18 +88,25 @@
    "normalidade_rejeitada": {
     "tipo": "flag",
     "valor": true,
-    "texto": "o teste de normalidade rejeita a normal (dados assimetricos)"
+    "texto": "se o teste de normalidade rejeita a normal"
    },
    "teste_correto": {
     "tipo": "escolha",
     "valor": "mann_whitney",
     "texto": "o teste certo para comparar os dois grupos",
-    "dica": "amostras independentes e assimetricas, sem normalidade: use o nao parametrico"
+    "dica": "olhe o histograma e o resultado do Shapiro-Wilk: o teste tem de respeitar o que voce viu"
    },
    "ha_diferenca": {
     "tipo": "flag",
     "valor": true,
-    "texto": "ha diferenca entre pix e boleto (p < 0,05)"
+    "texto": "se ha diferenca entre pix e boleto"
+   },
+   "p_valor": {
+    "tipo": "p_valor",
+    "valor": 5.640830527992795e-06,
+    "rel": 0.1,
+    "novo": true,
+    "texto": "o p-valor do teste que voce escolheu"
    }
   }
  },
@@ -163,18 +176,23 @@
     "tipo": "ic_contem",
     "valor": 2.16,
     "largura_max": 4.0,
+    "limites": [
+     0.333,
+     3.7925
+    ],
+    "tol_limites": 0.3,
     "texto": "o IC de 95% da diferenca de conversao (pontos percentuais) contem o efeito plantado",
     "dica": "bootstrap sorteando CLIENTES com reposicao: liga.diferenca_com_ic(df)"
    },
    "tratamento_melhor": {
     "tipo": "flag",
     "valor": true,
-    "texto": "o botao novo converte mais (IC todo acima de zero)"
+    "texto": "se o botao novo converte mais"
    },
    "guardrail_mudou": {
     "tipo": "flag",
     "valor": false,
-    "texto": "o guardrail (ticket de quem comprou) mudou?"
+    "texto": "se o guardrail (ticket de quem comprou) mudou"
    }
   }
  },
@@ -185,19 +203,19 @@
     "tipo": "numero",
     "valor": 0.0465,
     "tol": 0.02,
-    "texto": "falso positivo de UM teste no fim (~0,05)"
+    "texto": "falso positivo de UM teste no fim"
    },
    "fpr_espiando": {
     "tipo": "numero",
     "valor": 0.234,
     "tol": 0.06,
     "texto": "falso positivo de quem espia e para no primeiro p<0,05",
-    "dica": "testar a cada 20 amostras e parar cedo infla MUITO o falso positivo"
+    "dica": "confira os tres parametros: 400 observacoes, olhando a cada 20, com alpha de 0,05"
    },
    "espiar_infla": {
     "tipo": "flag",
     "valor": true,
-    "texto": "espiar infla o falso positivo (bem acima de 5%)"
+    "texto": "se espiar aumenta o falso positivo"
    }
   }
  },
@@ -208,19 +226,19 @@
     "tipo": "numero",
     "valor": -46.8543,
     "tol": 6,
-    "texto": "o efeito do desconto SEM ajustar (enganoso, negativo)"
+    "texto": "o efeito do desconto sem ajustar"
    },
    "efeito_ajustado": {
     "tipo": "numero",
     "valor": 25.0,
     "tol": 5,
-    "texto": "o efeito do desconto AJUSTANDO por estado (o verdadeiro, positivo)",
-    "dica": "controle o estado (confundidor): o sinal se inverte e aparece o efeito real"
+    "texto": "o efeito do desconto ajustado por estado",
+    "dica": "controle o estado, que e o confundidor, antes de medir o efeito"
    },
    "sinal_inverte": {
     "tipo": "flag",
     "valor": true,
-    "texto": "sem ajustar, o sinal do efeito fica errado (paradoxo de Simpson)"
+    "texto": "se o sinal do efeito muda quando se ajusta"
    }
   }
  }
