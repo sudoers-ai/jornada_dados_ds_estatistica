@@ -22,7 +22,7 @@ import os
 import sys
 
 from liga.banco import A, C, F, N, R, RAIZ, V
-from liga.etapas import ETAPAS, nome, pasta
+from liga.etapas import ETAPAS, nome, notebook, pasta
 from liga.respostas import resposta
 
 _REF = None
@@ -74,8 +74,8 @@ def _compara(rel, chave, item, dado):
         if bool(dado) == bool(item["valor"]):
             rel.ok("%s: %s" % (texto, "sim" if dado else "nao"))
         else:
-            rel.erro("%s: voce concluiu '%s', e a resposta e '%s'"
-                     % (texto, "sim" if dado else "nao", "sim" if item["valor"] else "nao"), *detalhes())
+            rel.erro("%s: voce concluiu '%s', e não é o que os dados mostram"
+                     % (texto, "sim" if dado else "nao"), *detalhes())
         return
 
     if tipo == "escolha":
@@ -83,7 +83,7 @@ def _compara(rel, chave, item, dado):
         if esc == str(item["valor"]).strip().lower():
             rel.ok("%s: %s" % (texto, dado))
         else:
-            rel.erro("%s: voce escolheu '%s', e a resposta e '%s'" % (texto, dado, item["valor"]), *detalhes())
+            rel.erro("%s: voce escolheu '%s', e não é o que os dados pedem" % (texto, dado), *detalhes())
         return
 
     if tipo == "ic_contem":
@@ -96,8 +96,8 @@ def _compara(rel, chave, item, dado):
         if lo is None or hi is None or lo > hi:
             rel.erro("%s: intervalo invalido %s" % (texto, dado))
         elif not (lo <= alvo <= hi):
-            rel.erro("%s: o valor verdadeiro %s esta FORA do seu intervalo [%s; %s]"
-                     % (texto, _f(alvo), _f(lo), _f(hi)), *detalhes())
+            rel.erro("%s: o valor verdadeiro está FORA do seu intervalo [%s; %s]"
+                     % (texto, _f(lo), _f(hi)), *detalhes())
         elif largura_max is not None and (hi - lo) > largura_max:
             rel.erro("%s: o intervalo [%s; %s] e largo demais para concluir algo"
                      % (texto, _f(lo), _f(hi)))
@@ -117,7 +117,7 @@ def _compara(rel, chave, item, dado):
     if abs(v - alvo) <= tol:
         rel.ok("%s: %s (esperado %s)" % (texto, _f(v), _f(alvo)))
     else:
-        rel.erro("%s: %s, mas o esperado e %s (tolerancia %s)" % (texto, _f(v), _f(alvo), _f(tol)), *detalhes())
+        rel.erro("%s: %s não confere" % (texto, _f(v)), *detalhes())
 
 
 def conferiu(etapa=None, silencioso=True):
@@ -133,13 +133,13 @@ def conferiu(etapa=None, silencioso=True):
     itens = referencia()[str(etapa)]["itens"]
     resp = resposta(etapa)
     if not resp:
-        rel.erro("falta rodar o notebook da etapa %d (ele grava a sua conclusao com responder())" % etapa,
-                 "roteiro: %s/README.md" % pasta(etapa))
+        rel.erro("falta fazer a sua vez: abra %s, preencha a célula «Sua vez» e rode o notebook até o fim"
+                 % notebook(etapa), "roteiro: %s/README.md" % pasta(etapa))
     else:
         for chave, item in itens.items():
             if chave not in resp:
-                rel.erro("falta gravar '%s' (%s)" % (chave, item.get("texto", chave)),
-                         "use responder(%d, %s=...)" % (etapa, chave))
+                rel.erro("falta '%s' (%s)" % (chave, item.get("texto", chave)),
+                         "abra %s, preencha a célula «Sua vez» e rode o notebook até o fim" % notebook(etapa))
             else:
                 _compara(rel, chave, item, resp[chave])
     if not silencioso:

@@ -31,11 +31,21 @@ print(d.groupby("estado").agg(
 === md
 ## 9.3 Ajustando pelo estado
 
-Controlando o estado, o efeito do desconto aparece do jeito certo: positivo, e
-perto do que foi plantado.
+Agora compare pedidos **do mesmo estado**: controle o estado na regressão.
+
+## ✋ Sua vez (cerca de 10 minutos)
+
+Refaça a regressão do valor sobre o desconto, controlando o estado. No
+statsmodels, uma coluna de categoria entra na fórmula como `C(nome_da_coluna)`.
+Guarde em `ajustado` o coeficiente do desconto.
 === code
-ajustado = smf.ols("valor ~ desconto + C(estado)", data=d).fit().params["desconto"]
-print("efeito do desconto (ajustado por estado): %+.1f" % ajustado)
+# ✋ SUA VEZ: troque o None pelo efeito do desconto ajustado por estado.
+ajustado = None
+=== code
+if ajustado is not None:
+    print("efeito do desconto (ajustado por estado): %+.1f" % ajustado)
+else:
+    print("Falta a sua vez: ajuste por estado na célula acima e rode de novo.")
 === md
 Correlação não é causa: sem o confundidor na conta, o sinal se inverteu.
 Nenhum teste conserta um desenho que esquece uma variável que importa.
@@ -44,6 +54,6 @@ Nenhum teste conserta um desenho que esquece uma variável que importa.
 === code
 responder(9,
           efeito_ingenuo=float(ingenuo),
-          efeito_ajustado=float(ajustado),
-          sinal_inverte=bool(ingenuo < 0 and ajustado > 0))
+          efeito_ajustado=None if ajustado is None else float(ajustado),
+          sinal_inverte=None if ajustado is None else bool(ingenuo < 0 and ajustado > 0))
 conferir(9)

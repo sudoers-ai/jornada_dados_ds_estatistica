@@ -67,7 +67,7 @@ ref = {
                              "texto": "o teste de normalidade rejeita a normal (dados assimetricos)"},
    "teste_correto": {"tipo": "escolha", "valor": "mann_whitney",
                      "texto": "o teste certo para comparar os dois grupos",
-                     "dica": "amostras independentes e assimetricas, sem normalidade: use o nao parametrico"},
+                     "dica": "olhe o histograma e o resultado do Shapiro-Wilk: o teste tem de respeitar o que voce viu"},
    "ha_diferenca": {"tipo": "flag", "valor": True,
                     "texto": "ha diferenca entre pix e boleto (p < 0,05)"}}},
  "5": {"titulo": "Efeito, poder e comparacoes multiplas", "itens": {
@@ -110,7 +110,7 @@ ref = {
                       "texto": "o efeito do desconto SEM ajustar (enganoso, negativo)"},
    "efeito_ajustado": {"tipo": "numero", "valor": V["desconto"]["efeito_verdadeiro"], "tol": 5,
                        "texto": "o efeito do desconto AJUSTANDO por estado (o verdadeiro, positivo)",
-                       "dica": "controle o estado (confundidor): o sinal se inverte e aparece o efeito real"},
+                       "dica": "controle o estado, que e o confundidor, antes de medir o efeito"},
    "sinal_inverte": {"tipo": "flag", "valor": True,
                      "texto": "sem ajustar, o sinal do efeito fica errado (paradoxo de Simpson)"}}},
 }

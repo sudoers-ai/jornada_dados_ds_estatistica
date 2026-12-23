@@ -37,7 +37,14 @@ def _gravar(d):
 
 
 def responder(etapa, **valores):
-    """Grava (ou atualiza) a sua conclusao da etapa. Depois: make conferir e=N."""
+    """Grava (ou atualiza) a sua conclusao da etapa. Depois: make conferir e=N.
+
+    O que ainda esta em branco (None) nao e gravado, e o que voce ja tinha
+    gravado antes continua valendo."""
+    valores = {k: v for k, v in valores.items() if v is not None}
+    if not valores:
+        print("Nada a gravar ainda: preencha a celula «Sua vez» e rode de novo.")
+        return
     d = _ler()
     atual = d.get(str(etapa), {})
     atual.update(valores)

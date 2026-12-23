@@ -29,19 +29,26 @@ Você quase nunca vê a população inteira — vê uma amostra. Esta etapa most
 5. Seção **1.3**: compare o desvio observado das médias com o teórico (desvio / raiz de n).
 6. Rode a última seção (a conferência).
 
+## ✍️ Sua vez
+
+Na seção 1.3, sorteie 2000 amostras de 60 pedidos e guarde a média de cada uma na lista `medias`. São cerca de 10 minutos.
+
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+
 ## ✅ A prova
 
 ```bash
 make conferir e=1
 ```
 
-A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto o notebook não roda, a etapa reprova.
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa reprova.
 
 ## 🆘 Se deu errado
 
 | O que apareceu | O que fazer |
 |---|---|
 | `dados/...csv nao existe` | Rode `make carregar` no terminal |
+| `falta ...` | A célula «Sua vez» ficou em branco: preencha e rode o notebook até o fim |
 | a prova reprova depois de rodar | Leia a pista: a conclusão não bateu com o efeito plantado. |
 
 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
@@ -49,6 +56,7 @@ A conferência compara a **sua conclusão** (gravada com `responder()`) com o ef
 ## ✅ Antes de seguir
 
 * [ ] Li o texto de cada seção, não só rodei as células
+* [ ] Preenchi a célula «Sua vez»
 * [ ] `make conferir e=1` deu ✅
 
 ---

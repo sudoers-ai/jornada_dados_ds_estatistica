@@ -88,7 +88,7 @@
     "tipo": "escolha",
     "valor": "mann_whitney",
     "texto": "o teste certo para comparar os dois grupos",
-    "dica": "amostras independentes e assimetricas, sem normalidade: use o nao parametrico"
+    "dica": "olhe o histograma e o resultado do Shapiro-Wilk: o teste tem de respeitar o que voce viu"
    },
    "ha_diferenca": {
     "tipo": "flag",
@@ -215,7 +215,7 @@
     "valor": 25.0,
     "tol": 5,
     "texto": "o efeito do desconto AJUSTANDO por estado (o verdadeiro, positivo)",
-    "dica": "controle o estado (confundidor): o sinal se inverte e aparece o efeito real"
+    "dica": "controle o estado, que e o confundidor, antes de medir o efeito"
    },
    "sinal_inverte": {
     "tipo": "flag",

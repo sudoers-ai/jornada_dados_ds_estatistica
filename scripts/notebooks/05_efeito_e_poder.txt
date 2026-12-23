@@ -13,9 +13,15 @@ from liga import simulacoes, responder, conferir
 
 Queremos detectar um efeito de tamanho médio (d de Cohen = 0,3) com 80% de
 poder e 5% de significância. Quantas observações **por grupo**?
+
+## ✋ Sua vez (cerca de 5 minutos)
+
+Calcule esse número e guarde em `n`. A ferramenta é
+`simulacoes.tamanho_amostra(d, alpha=..., poder=...)`: preencha com os valores do
+parágrafo acima.
 === code
-n = simulacoes.tamanho_amostra(0.3, alpha=0.05, poder=0.80)
-print("n por grupo:", n)
+# ✋ SUA VEZ: troque o None pela quantidade de observações por grupo.
+n = None
 === md
 ## 5.2 O poder, na prática
 
@@ -23,8 +29,12 @@ Poder é a chance de o teste acusar o efeito quando ele existe. Simulando
 experimentos com esse n e esse efeito, a fração que rejeita H0 tem que chegar
 perto dos 80% planejados.
 === code
-poder = simulacoes.poder_simulado(0.3, n)
-print("poder simulado: %.1f%%" % (100 * poder))
+poder = None
+if n is not None:
+    poder = simulacoes.poder_simulado(0.3, n)
+    print("n por grupo: %d | poder simulado: %.1f%%" % (n, 100 * poder))
+else:
+    print("Falta a sua vez: calcule n na seção 5.1 e rode de novo.")
 === md
 ## 5.3 Vinte métricas, um alarme falso
 
@@ -41,8 +51,8 @@ print("com Bonferroni: %.0f%%" % (100 * com))
 ## 5.4 A prova
 === code
 responder(5,
-          n_por_grupo=int(n),
-          poder_simulado=float(poder),
+          n_por_grupo=None if n is None else int(n),
+          poder_simulado=None if poder is None else float(poder),
           fwer_sem_correcao=float(sem),
           fwer_com_correcao=float(com))
 conferir(5)

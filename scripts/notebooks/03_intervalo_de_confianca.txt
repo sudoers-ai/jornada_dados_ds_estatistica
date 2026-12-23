@@ -14,23 +14,37 @@ valores = populacao()["valor"].to_numpy()
 === md
 ## 3.1 O intervalo de uma amostra
 
-Pegue uma amostra e calcule o intervalo de 95% pela distribuição t de Student
-(o desvio vem da própria amostra).
+Pegue uma amostra de 120 pedidos. O intervalo de 95% vem da distribuição t de
+Student, com o desvio da própria amostra.
 === code
 amostra = simulacoes.amostra_exemplo(valores, n=120)
-media, baixo, alto = simulacoes.ic_media(amostra)
-print("média da amostra: R$ %.2f" % media)
-print("IC 95%% (t):  R$ %.2f  a  R$ %.2f" % (baixo, alto))
-print("média real da população: R$ %.2f" % valores.mean())
+print("pedidos na amostra:", len(amostra))
+print("média da amostra: R$ %.2f" % amostra.mean())
+print("desvio da amostra: R$ %.2f" % amostra.std(ddof=1))
+=== md
+## ✋ Sua vez (cerca de 10 minutos)
+
+Calcule o intervalo de 95% da média desta amostra: **média ± t × desvio / raiz de n**,
+com t de Student e n - 1 graus de liberdade. Vale fazer a conta (`scipy.stats.t.ppf`)
+ou usar a ferramenta `simulacoes.ic_media`. Guarde os limites em `baixo` e `alto`.
+=== code
+# ✋ SUA VEZ: troque os dois None pelos limites do intervalo.
+baixo = None
+alto = None
 === md
 ## 3.2 O mesmo intervalo, por bootstrap
 
 Sem fórmula: reamostre a sua amostra com reposição milhares de vezes e olhe os
-percentis 2,5% e 97,5% das médias. Dá quase o mesmo — e funciona para contas
+percentis 2,5% e 97,5% das médias. Dá quase o mesmo, e funciona para contas
 onde a fórmula não existe.
 === code
-mb, lo_b, hi_b = simulacoes.ic_bootstrap(amostra)
-print("IC 95%% (bootstrap):  R$ %.2f  a  R$ %.2f" % (lo_b, hi_b))
+if baixo is not None and alto is not None:
+    print("IC 95%% (o seu, t):  R$ %.2f  a  R$ %.2f" % (baixo, alto))
+    mb, lo_b, hi_b = simulacoes.ic_bootstrap(amostra)
+    print("IC 95%% (bootstrap):  R$ %.2f  a  R$ %.2f" % (lo_b, hi_b))
+    print("média real da população: R$ %.2f" % valores.mean())
+else:
+    print("Falta a sua vez: calcule baixo e alto na célula acima e rode de novo.")
 === md
 ## 3.3 A promessa dos 95%
 
@@ -42,5 +56,8 @@ print("cobertura observada: %.1f%%" % (100 * cobertura))
 === md
 ## 3.4 A prova
 === code
-responder(3, cobertura=float(cobertura), ic_baixo=float(baixo), ic_alto=float(alto))
+responder(3,
+          cobertura=float(cobertura),
+          ic_baixo=None if baixo is None else float(baixo),
+          ic_alto=None if alto is None else float(alto))
 conferir(3)
