@@ -85,7 +85,8 @@ def _compara(rel, chave, item, dado):
         if v is not None and abs(v - alvo) <= alvo * item.get("rel", 0.1):
             rel.ok("%s: %.3g" % (texto, v))
         else:
-            rel.erro("%s: %s não confere" % (texto, dado if v is None else "%.3g" % v), *detalhes())
+            zero = ("grave o p-valor sem arredondar",) if v == 0 else ()
+            rel.erro("%s: %s não confere" % (texto, dado if v is None else "%.3g" % v), *zero, *detalhes())
         return
 
     if tipo == "minimo":
