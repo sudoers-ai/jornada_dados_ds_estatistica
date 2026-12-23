@@ -72,5 +72,6 @@ raiz de 2. É por isso que a quarta casa decimal é cara.
 responder(1,
           media_populacao=float(media_pop),
           media_das_medias=media_das_medias,
-          desvio_das_medias=desvio_das_medias)
+          desvio_das_medias=desvio_das_medias,
+          n_amostras=len(medias) if len(medias) > 1 else None)
 conferir(1)

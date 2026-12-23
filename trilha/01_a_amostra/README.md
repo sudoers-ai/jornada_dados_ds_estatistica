@@ -33,7 +33,7 @@ Você quase nunca vê a população inteira — vê uma amostra. Esta etapa most
 
 Na seção 1.3, sorteie 2000 amostras de 60 pedidos e guarde a média de cada uma na lista `medias`. São cerca de 10 minutos.
 
-O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✅ A prova
 
@@ -41,7 +41,7 @@ O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **�
 make conferir e=1
 ```
 
-A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa reprova.
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa que você ainda não concluiu reprova.
 
 ## 🆘 Se deu errado
 

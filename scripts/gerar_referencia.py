@@ -19,7 +19,9 @@ sys.path.insert(0, RAIZ)
 
 from gerador.extensao_estatistica import gerar  # noqa: E402
 from liga import simulacoes as s               # noqa: E402
+from liga.experimento import diferenca_com_ic  # noqa: E402
 from liga.momento import carregar              # noqa: E402
+from scipy import stats                        # noqa: E402
 
 tabelas, V = gerar(carregar())
 pop = tabelas["populacao"]["valor"].to_numpy()
@@ -34,6 +36,10 @@ fwer_sem = s.fwer(corrigir=False)
 fwer_com = s.fwer(corrigir=True)
 fpr_fixo = s.fpr_fixo()
 fpr_esp = s.fpr_espiando()
+pag = tabelas["pagamentos"]
+p_teste = float(stats.mannwhitneyu(pag.loc[pag["forma"] == "pix", "valor"], pag.loc[pag["forma"] == "boleto", "valor"],
+                                   alternative="two-sided").pvalue)
+_, ab_lo, ab_hi = diferenca_com_ic(tabelas["experimento_ab"], "converteu")
 
 ref = {
  "1": {"titulo": "A amostra", "itens": {
@@ -43,7 +49,9 @@ ref = {
                         "texto": "a media das medias das amostras"},
    "desvio_das_medias": {"tipo": "numero", "valor": ep["erro_padrao_teorico"], "rel": 0.15,
                          "texto": "a variacao das medias (~ desvio/raiz(n))",
-                         "dica": "o desvio-padrao das medias das amostras tem que bater com dp_populacao/sqrt(n)"}}},
+                         "dica": "o desvio-padrao das medias das amostras tem que bater com dp_populacao/sqrt(n)"},
+   "n_amostras": {"tipo": "minimo", "valor": 2000, "novo": True,
+                  "texto": "quantas amostras voce sorteou"}}},
  "2": {"titulo": "A amostra enviesada", "itens": {
    "media_respondentes": {"tipo": "numero", "valor": V["pesquisa"]["media_respondentes"], "rel": 0.01,
                           "texto": "a satisfacao media de quem respondeu"},
@@ -53,7 +61,7 @@ ref = {
             "texto": "o vies (respondentes - base), medido contra a populacao",
             "dica": "e a diferenca entre a media dos respondentes e a media verdadeira da base"},
    "pesquisa_superestima": {"tipo": "flag", "valor": True,
-                            "texto": "a pesquisa superestima a satisfacao"}}},
+                            "texto": "se a pesquisa superestima a satisfacao"}}},
  "3": {"titulo": "Intervalo de confianca", "itens": {
    "cobertura": {"tipo": "numero", "valor": cobertura, "tol": 0.03,
                  "texto": "fracao dos IC de 95% que contem a media real (~0,95)",
@@ -64,12 +72,14 @@ ref = {
                "texto": "o limite superior do IC da amostra-exemplo"}}},
  "4": {"titulo": "Testes e pressupostos", "itens": {
    "normalidade_rejeitada": {"tipo": "flag", "valor": True,
-                             "texto": "o teste de normalidade rejeita a normal (dados assimetricos)"},
+                             "texto": "se o teste de normalidade rejeita a normal"},
    "teste_correto": {"tipo": "escolha", "valor": "mann_whitney",
                      "texto": "o teste certo para comparar os dois grupos",
                      "dica": "olhe o histograma e o resultado do Shapiro-Wilk: o teste tem de respeitar o que voce viu"},
    "ha_diferenca": {"tipo": "flag", "valor": True,
-                    "texto": "ha diferenca entre pix e boleto (p < 0,05)"}}},
+                    "texto": "se ha diferenca entre pix e boleto"},
+   "p_valor": {"tipo": "p_valor", "valor": p_teste, "rel": 0.1, "novo": True,
+               "texto": "o p-valor do teste que voce escolheu"}}},
  "5": {"titulo": "Efeito, poder e comparacoes multiplas", "itens": {
    "n_por_grupo": {"tipo": "numero", "valor": n_grupo, "tol": 3,
                    "texto": "tamanho de amostra por grupo para poder 0,80 (d=0,3)"},
@@ -91,28 +101,29 @@ ref = {
                     "texto": "o coeficiente de premium plantado"}}},
  "7": {"titulo": "O teste A/B", "itens": {
    "efeito_ic": {"tipo": "ic_contem", "valor": V["experimento_ab"]["lift_absoluto_pp"], "largura_max": 4.0,
+                 "limites": [round(ab_lo, 4), round(ab_hi, 4)], "tol_limites": 0.3,
                  "texto": "o IC de 95% da diferenca de conversao (pontos percentuais) contem o efeito plantado",
                  "dica": "bootstrap sorteando CLIENTES com reposicao: liga.diferenca_com_ic(df)"},
    "tratamento_melhor": {"tipo": "flag", "valor": True,
-                         "texto": "o botao novo converte mais (IC todo acima de zero)"},
+                         "texto": "se o botao novo converte mais"},
    "guardrail_mudou": {"tipo": "flag", "valor": False,
-                       "texto": "o guardrail (ticket de quem comprou) mudou?"}}},
+                       "texto": "se o guardrail (ticket de quem comprou) mudou"}}},
  "8": {"titulo": "Espiar antes da hora", "itens": {
    "fpr_fixo": {"tipo": "numero", "valor": fpr_fixo, "tol": 0.02,
-                "texto": "falso positivo de UM teste no fim (~0,05)"},
+                "texto": "falso positivo de UM teste no fim"},
    "fpr_espiando": {"tipo": "numero", "valor": fpr_esp, "tol": 0.06,
                     "texto": "falso positivo de quem espia e para no primeiro p<0,05",
-                    "dica": "testar a cada 20 amostras e parar cedo infla MUITO o falso positivo"},
+                    "dica": "confira os tres parametros: 400 observacoes, olhando a cada 20, com alpha de 0,05"},
    "espiar_infla": {"tipo": "flag", "valor": True,
-                    "texto": "espiar infla o falso positivo (bem acima de 5%)"}}},
+                    "texto": "se espiar aumenta o falso positivo"}}},
  "9": {"titulo": "Correlacao e causa", "itens": {
    "efeito_ingenuo": {"tipo": "numero", "valor": V["desconto"]["efeito_ingenuo"], "tol": 6,
-                      "texto": "o efeito do desconto SEM ajustar (enganoso, negativo)"},
+                      "texto": "o efeito do desconto sem ajustar"},
    "efeito_ajustado": {"tipo": "numero", "valor": V["desconto"]["efeito_verdadeiro"], "tol": 5,
-                       "texto": "o efeito do desconto AJUSTANDO por estado (o verdadeiro, positivo)",
+                       "texto": "o efeito do desconto ajustado por estado",
                        "dica": "controle o estado, que e o confundidor, antes de medir o efeito"},
    "sinal_inverte": {"tipo": "flag", "valor": True,
-                     "texto": "sem ajustar, o sinal do efeito fica errado (paradoxo de Simpson)"}}},
+                     "texto": "se o sinal do efeito muda quando se ajusta"}}},
 }
 
 with open(os.path.join(RAIZ, "liga", "referencia.json"), "w", encoding="utf-8") as fh:

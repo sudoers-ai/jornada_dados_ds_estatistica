@@ -26,7 +26,7 @@ Cada teste tem pressupostos. Escolher o teste errado é tão grave quanto errar 
 
 Na seção 4.3, escolha o teste (`t_student`, `mann_whitney` ou `qui_quadrado`), grave o nome em `teste_correto`, rode o teste e guarde o p-valor em `p_valor`. A conferência confere se a escolha combina com o que os dados mostram. São cerca de 10 minutos.
 
-O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✅ A prova
 
@@ -34,7 +34,7 @@ O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **�
 make conferir e=4
 ```
 
-A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa reprova.
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa que você ainda não concluiu reprova.
 
 ## 🆘 Se deu errado
 

@@ -25,7 +25,7 @@ A tentação de todo A/B é ficar olhando o resultado e parar assim que der sign
 
 Na seção 8.2, meça o falso positivo de quem testa a cada 20 observações e para no primeiro p abaixo de 0,05. Guarde em `espiando`. São cerca de 10 minutos.
 
-O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✅ A prova
 
@@ -33,7 +33,7 @@ O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **�
 make conferir e=8
 ```
 
-A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa reprova.
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa que você ainda não concluiu reprova.
 
 ## 🆘 Se deu errado
 

@@ -62,6 +62,6 @@ print("guardrail:", "mudou" if guard < 0.05 else "sem mudança")
 === code
 responder(7,
           efeito_ic=None if baixo is None or alto is None else [float(baixo), float(alto)],
-          tratamento_melhor=None if tratamento_melhor is None else bool(tratamento_melhor),
+          tratamento_melhor=tratamento_melhor,
           guardrail_mudou=bool(guard < 0.05))
 conferir(7)

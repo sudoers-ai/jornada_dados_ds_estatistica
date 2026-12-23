@@ -38,15 +38,19 @@ dos coeficientes contêm os valores que plantamos: a regressão os recuperou.
 coeficientes = {}
 if modelo is not None:
     p = modelo.params
-    print("intercepto:      %.1f" % p["Intercept"])
-    print("por item:        %.1f" % p["qtd_itens"])
-    print("por kg:          %.1f" % p["peso_kg"])
-    print("premium:         %.1f" % p["premium"])
-    print("R² = %.3f" % modelo.rsquared)
-    coeficientes = dict(intercepto=float(p["Intercept"]),
-                        coef_qtd_itens=float(p["qtd_itens"]),
-                        coef_peso_kg=float(p["peso_kg"]),
-                        coef_premium=float(p["premium"]))
+    premium = [nome for nome in p.index if "premium" in nome]   # premium ou C(premium)[T.1]
+    if premium and all(nome in p.index for nome in ("Intercept", "qtd_itens", "peso_kg")):
+        print("intercepto:      %.1f" % p["Intercept"])
+        print("por item:        %.1f" % p["qtd_itens"])
+        print("por kg:          %.1f" % p["peso_kg"])
+        print("premium:         %.1f" % p[premium[0]])
+        print("R² = %.3f" % modelo.rsquared)
+        coeficientes = dict(intercepto=float(p["Intercept"]),
+                            coef_qtd_itens=float(p["qtd_itens"]),
+                            coef_peso_kg=float(p["peso_kg"]),
+                            coef_premium=float(p[premium[0]]))
+    else:
+        print("O modelo precisa do intercepto e das três variáveis: use a fórmula valor ~ qtd_itens + peso_kg + premium.")
 === md
 ## 6.3 A prova
 === code

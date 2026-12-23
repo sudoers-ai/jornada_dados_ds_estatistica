@@ -26,7 +26,7 @@
 
 Na seção 7.2, calcule o intervalo de 95% da diferença de conversão (`baixo` e `alto`) e decida em `tratamento_melhor` se o botão novo converte mais (`True` ou `False`). A análise A/B reaproveita o desenho do `jornada_dados_mlops`. São cerca de 10 minutos.
 
-O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✅ A prova
 
@@ -34,7 +34,7 @@ O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **�
 make conferir e=7
 ```
 
-A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa reprova.
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa que você ainda não concluiu reprova.
 
 ## 🆘 Se deu errado
 

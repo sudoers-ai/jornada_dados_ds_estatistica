@@ -71,11 +71,29 @@ def _compara(rel, chave, item, dado):
     detalhes = lambda: ([("dica: " + dica)] if dica else [])
 
     if tipo == "flag":
-        if bool(dado) == bool(item["valor"]):
+        if not isinstance(dado, bool):
+            rel.erro("%s: escreva True ou False, sem aspas" % texto, *detalhes())
+        elif dado == item["valor"]:
             rel.ok("%s: %s" % (texto, "sim" if dado else "nao"))
         else:
             rel.erro("%s: voce concluiu '%s', e não é o que os dados mostram"
                      % (texto, "sim" if dado else "nao"), *detalhes())
+        return
+
+    if tipo == "p_valor":
+        v, alvo = _num(dado), item["valor"]
+        if v is not None and abs(v - alvo) <= alvo * item.get("rel", 0.1):
+            rel.ok("%s: %.3g" % (texto, v))
+        else:
+            rel.erro("%s: %s não confere" % (texto, dado if v is None else "%.3g" % v), *detalhes())
+        return
+
+    if tipo == "minimo":
+        v = _num(dado)
+        if v is not None and v >= item["valor"]:
+            rel.ok("%s: %s" % (texto, _f(int(v))))
+        else:
+            rel.erro("%s: %s, e o enunciado pede %d" % (texto, dado, item["valor"]), *detalhes())
         return
 
     if tipo == "escolha":
@@ -101,6 +119,9 @@ def _compara(rel, chave, item, dado):
         elif largura_max is not None and (hi - lo) > largura_max:
             rel.erro("%s: o intervalo [%s; %s] e largo demais para concluir algo"
                      % (texto, _f(lo), _f(hi)))
+        elif "limites" in item and not all(abs(v - a) <= item["tol_limites"]
+                                           for v, a in zip((lo, hi), item["limites"])):
+            rel.erro("%s: os limites [%s; %s] não conferem" % (texto, _f(lo), _f(hi)), *detalhes())
         else:
             rel.ok("%s: [%s; %s] contem o valor verdadeiro %s" % (texto, _f(lo), _f(hi), _f(alvo)))
         return
@@ -138,7 +159,9 @@ def conferiu(etapa=None, silencioso=True):
     else:
         for chave, item in itens.items():
             if chave not in resp:
-                rel.erro("falta '%s' (%s)" % (chave, item.get("texto", chave)),
+                if item.get("novo"):    # gravado so a partir desta versao: quem ja concluiu continua concluido
+                    continue
+                rel.erro("falta %s" % item.get("texto", chave),
                          "abra %s, preencha a célula «Sua vez» e rode o notebook até o fim" % notebook(etapa))
             else:
                 _compara(rel, chave, item, resp[chave])

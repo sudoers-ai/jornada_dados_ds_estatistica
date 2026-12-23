@@ -14,7 +14,7 @@ ao teste A/B, com o cuidado que evita as conclusões erradas que custam caro.
 O truque desta disciplina: **o efeito verdadeiro é plantado nos dados**. Como o repositório sabe a
 resposta certa, a conferência compara a **sua conclusão** com o efeito real, com tolerância — não
 basta rodar a célula, a conta tem que dar no que foi plantado. Por isso cada etapa tem uma célula
-**✋ Sua vez**: a análise principal é você quem faz.
+**✋ Sua vez**: a análise principal é você quem faz. Quem já concluiu uma etapa antes continua com ela concluída.
 
 ---
 

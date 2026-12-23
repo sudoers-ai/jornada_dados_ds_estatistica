@@ -29,11 +29,28 @@ def _ler():
         return {}
 
 
+def _para_json(o):
+    """Os tipos do numpy (numero, True/False, lista) viram os tipos comuns do Python."""
+    if hasattr(o, "tolist"):
+        return o.tolist()
+    raise TypeError(type(o).__name__)
+
+
+def _cabe(valor):
+    try:
+        json.dumps(valor, default=_para_json)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
 def _gravar(d):
-    os.makedirs(SAIDA, exist_ok=True)
-    with open(ARQUIVO, "w", encoding="utf-8") as fh:
-        json.dump(d, fh, ensure_ascii=False, indent=1)
-        fh.write("\n")
+    """Monta o texto inteiro antes e troca o arquivo de uma vez: ou grava tudo, ou nada muda."""
+    texto = json.dumps(d, ensure_ascii=False, indent=1, default=_para_json) + "\n"
+    os.makedirs(os.path.dirname(ARQUIVO), exist_ok=True)
+    with open(ARQUIVO + ".novo", "w", encoding="utf-8") as fh:
+        fh.write(texto)
+    os.replace(ARQUIVO + ".novo", ARQUIVO)
 
 
 def responder(etapa, **valores):
@@ -44,6 +61,11 @@ def responder(etapa, **valores):
     valores = {k: v for k, v in valores.items() if v is not None}
     if not valores:
         print("Nada a gravar ainda: preencha a celula «Sua vez» e rode de novo.")
+        return
+    ruins = sorted(k for k, v in valores.items() if not _cabe(v))
+    if ruins:
+        print("Nada gravado: %s precisa ser um numero, um texto, True/False ou uma lista simples. "
+              "O que voce ja tinha gravado continua valendo." % ", ".join(ruins))
         return
     d = _ler()
     atual = d.get(str(etapa), {})

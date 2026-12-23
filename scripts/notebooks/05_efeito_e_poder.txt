@@ -7,6 +7,7 @@ Antes de rodar o teste, duas perguntas: de que **tamanho** é o efeito que vale
 a pena detectar, e **quantos** dados preciso para enxergá-lo? E depois: se eu
 olho vinte métricas, alguma vai dar "significativa" só por acaso.
 === code
+import math
 from liga import simulacoes, responder, conferir
 === md
 ## 5.1 Tamanho de efeito e tamanho de amostra
@@ -31,6 +32,7 @@ perto dos 80% planejados.
 === code
 poder = None
 if n is not None:
+    n = int(math.ceil(n))   # não existe meia observação: o tamanho do grupo se arredonda para cima
     poder = simulacoes.poder_simulado(0.3, n)
     print("n por grupo: %d | poder simulado: %.1f%%" % (n, 100 * poder))
 else:

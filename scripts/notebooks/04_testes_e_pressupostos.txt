@@ -63,5 +63,6 @@ else:
 responder(4,
           normalidade_rejeitada=bool(normalidade_rejeitada),
           teste_correto=teste_correto,
+          p_valor=p_valor,
           ha_diferenca=None if p_valor is None else bool(p_valor < 0.05))
 conferir(4)

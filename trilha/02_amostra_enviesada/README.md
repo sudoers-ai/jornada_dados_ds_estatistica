@@ -33,7 +33,7 @@ Tamanho não conserta amostra torta. Se você ouve só quem quis responder, a co
 
 Na seção 2.2, calcule `media_resp` (a satisfação média só de quem respondeu) e `vies` (respondentes menos a base inteira). São cerca de 5 minutos.
 
-O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida.
+O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **✋ Sua vez** preenchida. Quem já tinha concluído a etapa antes continua com ela concluída.
 
 ## ✅ A prova
 
@@ -41,7 +41,7 @@ O notebook roda inteiro mesmo sem isso, mas a etapa só passa com a célula **�
 make conferir e=2
 ```
 
-A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa reprova.
+A conferência compara a **sua conclusão** (gravada com `responder()`) com o efeito verdadeiro plantado nos dados, com tolerância. Enquanto a célula «Sua vez» não é preenchida e o notebook não roda, a etapa que você ainda não concluiu reprova.
 
 ## 🆘 Se deu errado
 
