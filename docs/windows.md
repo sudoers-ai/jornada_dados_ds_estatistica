@@ -40,14 +40,17 @@ sudo apt update && sudo apt install make
 
 ## 4. Baixar o repositório DENTRO do Linux
 
-**Importante:** guarde o projeto na pasta do Linux (`~`), e **não** em `/mnt/c/...` (o disco do
-Windows é lento e dá problema de permissão):
+**Importante:** guarde o projeto na pasta do Linux (`~/jornada`), e **não** em `/mnt/c/...` (o disco do
+Windows é lento e dá problema de permissão). Digite uma linha de cada vez:
 
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_estatistica.git
 cd jornada_dados_ds_estatistica
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 ## 5. Seguir o README
 
@@ -65,6 +68,6 @@ Abra o **http://localhost:9201** no navegador do Windows (o WSL compartilha o `l
 | O que aparece | O que fazer |
 |---|---|
 | `docker: command not found` | O Docker Desktop está aberto? A integração com o Ubuntu está ligada (passo 2)? |
-| `permission denied` em arquivos | Você clonou em `~`, e não em `/mnt/c`? Refaça o passo 4. |
+| `permission denied` em arquivos | Você clonou em `~/jornada`, e não em `/mnt/c`? Refaça o passo 4. |
 | `make: command not found` | `sudo apt install make` |
 | a porta 9201 está ocupada | abra o `.env` e troque `PORTA_JUPYTER` |
